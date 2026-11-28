@@ -21,6 +21,8 @@ export type Local = {
   contagens: number; anos: number[]; mediaHoraPorAno: Record<string, number>;
   /** Média de ciclistas por janela de contagem (1, 2, 12, 24 h) e por ano. */
   mediaPorJanelaAno: Record<string, Record<string, number>>;
+  /** Número de contagens por janela e por ano (as mesmas chaves de mediaPorJanelaAno). */
+  nPorJanelaAno: Record<string, Record<string, number>>;
   /** Média de todos os anos por janela, com o número de contagens. */
   mediaPorJanela: Record<string, { media: number; n: number }>;
   ultimoAno: string | null; mediaHora: number | null;
@@ -190,13 +192,18 @@ export function montar(historico: Tabela, horas?: Tabela, locaisTab?: Tabela, ag
     const [d, nome] = k.split('|');
     const hs = horarias.get(k)!;
     const q = hs.values().next().value!;
-    perfis.push({ local: locais.get(nome)!.id, data: d, horas: Array.from({ length: 24 }, (_, h) => hs.get(h)?.c ?? null), tipo: q.tipo, fonte: q.fonte });
+    // Uma hora só (ex.: contagem de 1 h com Horário 18) não é curva do dia: não entra em perfis.
+    if (hs.size > 1) perfis.push({ local: locais.get(nome)!.id, data: d, horas: Array.from({ length: 24 }, (_, h) => hs.get(h)?.c ?? null), tipo: q.tipo, fonte: q.fonte });
+    // Buraco = hora que falta entre a primeira e a última hora do dia. Janela fora do intervalo contado não é erro
+    // (contagem de 1 h ou de 12 h não pede as outras horas); janela com buraco vira aviso.
+    const ordem = [...hs.keys()].sort((a, b) => a - b);
+    const buraco = (h: number) => h > ordem[0] && h < ordem.at(-1)! && !hs.has(h);
     for (const [p, [ini, fim]] of Object.entries(JANELAS)) {
       const faixa = Array.from({ length: fim - ini }, (_, i) => ini + i);
       if (faixa.every((h) => hs.has(h))) {
         derivadas.push({ data: d, periodo: Number(p), local: nome, ciclistas: faixa.reduce((s, h) => s + hs.get(h)!.c, 0), tipo: q.tipo, fonte: q.fonte, derivada: true });
-      } else {
-        avisos.push(`${d.split('-').reverse().join('/')} ${nome}: faltam horas para a janela de ${p} h`);
+      } else if (faixa.some(buraco)) {
+        avisos.push(`${d.split('-').reverse().join('/')} ${nome}: faltam horas para a janela de ${p} h (${faixa.filter(buraco).map((h) => `${h}h`).join(', ')})`);
       }
     }
   }
@@ -222,20 +229,23 @@ export function montar(historico: Tabela, horas?: Tabela, locaisTab?: Tabela, ag
     const anos = [...new Set(cs.map((x) => Number(x.data.slice(0, 4))))].sort();
     const media = (v: number[]) => Math.round((v.reduce((s, x) => s + x, 0) / v.length) * 10) / 10;
     const mediaPorJanelaAno: Record<string, Record<string, number>> = {};
+    const nPorJanelaAno: Record<string, Record<string, number>> = {};
     const mediaPorJanela: Record<string, { media: number; n: number }> = {};
     for (const p of [...new Set(cs.map((x) => x.periodo))].sort((a, b) => a - b)) {
       const daJanela = cs.filter((x) => x.periodo === p);
       mediaPorJanela[String(p)] = { media: media(daJanela.map((x) => x.ciclistas)), n: daJanela.length };
       for (const a of anos) {
         const v = daJanela.filter((x) => Number(x.data.slice(0, 4)) === a).map((x) => x.ciclistas);
-        if (v.length) (mediaPorJanelaAno[String(p)] ??= {})[String(a)] = media(v);
+        if (!v.length) continue;
+        (mediaPorJanelaAno[String(p)] ??= {})[String(a)] = media(v);
+        (nPorJanelaAno[String(p)] ??= {})[String(a)] = v.length;
       }
     }
     const mediaHoraPorAno: Record<string, number> = { ...(mediaPorJanelaAno['1'] ?? {}) };
     const ultimoAno = Object.keys(mediaHoraPorAno).sort().at(-1) ?? null;
     const max24 = cs.filter((x) => x.periodo === 24).reduce<Agregada | null>((m, x) => (!m || x.ciclistas > m.ciclistas ? x : m), null);
     saidaLocais.push({
-      ...loc, contagens: cs.length, anos, mediaHoraPorAno, mediaPorJanelaAno, mediaPorJanela, ultimoAno,
+      ...loc, contagens: cs.length, anos, mediaHoraPorAno, mediaPorJanelaAno, nPorJanelaAno, mediaPorJanela, ultimoAno,
       mediaHora: ultimoAno ? mediaHoraPorAno[ultimoAno] : null,
       max24h: max24 ? { ciclistas: max24.ciclistas, data: max24.data } : null,
       periodos: [...new Set(cs.map((x) => x.periodo))].sort((a, b) => a - b),

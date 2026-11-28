@@ -149,9 +149,15 @@ for (const a of await artigos())
     ul.replaceChildren();
     const item = (t: string) => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); };
     item(`${l.contagens} contagens, a última em ${dataBR(l.ultimaContagem)}`);
-    const m12 = l.mediaPorJanela?.['12'], m24 = l.mediaPorJanela?.['24'];
-    if (m12) item(`Média de 12 h (7h às 19h): ${fmtJ(m12.media, '12')} (${m12.n} ${m12.n === 1 ? 'contagem' : 'contagens'})`);
-    if (m24) item(`Média de 24 h: ${fmtJ(m24.media, '24')} (${m24.n} ${m24.n === 1 ? 'contagem' : 'contagens'})`);
+    // Média do último ano com contagem em cada janela, ou do ano escolhido no filtro (pedido do Cristiano, 26/11).
+    const mediaAno = (jj: string, rotulo: string) => {
+      const v = valor(l, selAno.value, jj);
+      if (!v) return;
+      const n = l.nPorJanelaAno?.[jj]?.[v[1]];
+      item(`Média de ${rotulo} em ${v[1]}: ${fmtJ(v[0], jj)}${n ? ` (${n} ${n === 1 ? 'contagem' : 'contagens'})` : ''}`);
+    };
+    mediaAno('12', '12 h (7h às 19h)');
+    mediaAno('24', '24 h');
     if (l.max24h) item(`Máximo em 24 h: ${int(l.max24h.ciclistas)} ciclistas (${dataBR(l.max24h.data)})`);
     const pa = porAno(l, j);
     Object.keys(pa).sort().forEach((a) => item(`${a}, ${JANELA[j].curto}: ${fmtJ(pa[a], j)}`));

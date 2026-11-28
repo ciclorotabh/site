@@ -57,7 +57,21 @@ describe('montar', () => {
   it('dia incompleto não gera a janela de 24 h', () => {
     const out = montar(tab(...diaInteiro('24/09/2026').filter((_, h) => h !== 3)));
     expect(out.contagens.some((c) => c.periodo === 24)).toBe(false);
-    expect(out.avisos.some((a) => a.includes('24 h'))).toBe(true);
+    expect(out.avisos.some((a) => a.includes('24 h') && a.includes('(3h)'))).toBe(true);
+    expect(out.avisos.some((a) => a.includes('12 h'))).toBe(false);
+  });
+  it('contagem de 1 h com Horário 18 não é hora a hora nem gera aviso (planilha de 28/11/2026)', () => {
+    const out = montar(tab(linha('27/04/2023', '18', '1 hora', 14), linha('16/05/2023', '18', '1 hora', 20)));
+    expect(out.avisos).toEqual([]);
+    expect(out.perfis).toEqual([]);
+    expect(out.locais[0].horaAHora).toBe(false);
+    expect(out.contagens.map((c) => [c.periodo, c.ciclistas])).toEqual([[1, 14], [1, 20]]);
+  });
+  it('contagem de 12 h hora a hora não pede as horas da madrugada', () => {
+    const out = montar(tab(...diaInteiro('24/09/2026').filter((_, h) => h >= 7 && h < 19)));
+    expect(out.avisos).toEqual([]);
+    expect(out.contagens.map((c) => c.periodo)).toEqual([1, 2, 12]);
+    expect(out.locais[0].horaAHora).toBe(true);
   });
   it('erro de digitação aponta a linha da planilha', () => {
     const linhas = diaInteiro('11/09/2024');
@@ -85,6 +99,18 @@ describe('montar', () => {
     expect(l.mediaPorJanelaAno['1']).toEqual({ 2026: 49.5 });
     expect(l.mediaPorJanelaAno['12']).toEqual({ 2026: 271 });
     expect(l.mediaPorJanela['24']).toEqual({ media: 392, n: 2 });
+    expect(l.nPorJanelaAno['12']).toEqual({ 2026: 2 });
+    expect(l.nPorJanelaAno['24']).toEqual({ 2026: 2 });
+  });
+  it('número de contagens por janela e ano acompanha a média do ano', () => {
+    const out = montar(tab(
+      linha('27/04/2023', '', '1 hora', 10, 'Av. X', 'Presencial'),
+      linha('02/05/2024', '', '1 hora', 30, 'Av. X', 'Presencial'),
+      linha('03/05/2024', '', '1 hora', 40, 'Av. X', 'Presencial'),
+    ));
+    const l = out.locais[0];
+    expect(l.mediaPorJanelaAno['1']).toEqual({ 2023: 10, 2024: 35 });
+    expect(l.nPorJanelaAno['1']).toEqual({ 2023: 1, 2024: 2 });
   });
   it('formato de três abas (Locais, Hora a hora, Histórico)', () => {
     const locais: Tabela = [['Local', 'Latitude', 'Longitude'], ['Ciclovia Augusto de Lima', LAT, LON]];

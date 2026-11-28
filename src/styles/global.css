@@ -61,6 +61,9 @@ p { margin: 0; }
 .btn-outline { border-color: var(--ink); color: var(--ink); background: transparent; }
 .btn-sun { background: var(--sun); color: var(--ink); }
 .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+/* O atributo hidden perde para qualquer display do autor (ex.: .luta li { display: flex }). Sem isto, o filtro
+   de Conquistas não escondia nada (relato do Cristiano, 26/11). */
+[hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .tabular { font-variant-numeric: tabular-nums; }
 

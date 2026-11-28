@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-11-25T01:37:02+00:00",
+ "geradoEm": "2026-11-28T21:28:59+00:00",
  "janelas": {
   "1": [
    18,
@@ -18,7 +18,7 @@
    24
   ]
  },
- "totalContagens": 303,
+ "totalContagens": 304,
  "primeiraData": "2023-04-27",
  "ultimaData": "2026-09-29",
  "locais": [
@@ -37,6 +37,11 @@
    "mediaPorJanelaAno": {
     "1": {
      "2023": 18
+    }
+   },
+   "nPorJanelaAno": {
+    "1": {
+     "2023": 9
     }
    },
    "mediaPorJanela": {
@@ -78,6 +83,20 @@
     },
     "24": {
      "2024": 197
+    }
+   },
+   "nPorJanelaAno": {
+    "1": {
+     "2024": 3
+    },
+    "2": {
+     "2024": 3
+    },
+    "12": {
+     "2024": 3
+    },
+    "24": {
+     "2024": 3
     }
    },
    "mediaPorJanela": {
@@ -130,6 +149,11 @@
      "2023": 11.3
     }
    },
+   "nPorJanelaAno": {
+    "1": {
+     "2023": 7
+    }
+   },
    "mediaPorJanela": {
     "1": {
      "media": 11.3,
@@ -171,6 +195,20 @@
      "2024": 130.5
     }
    },
+   "nPorJanelaAno": {
+    "1": {
+     "2024": 2
+    },
+    "2": {
+     "2024": 2
+    },
+    "12": {
+     "2024": 2
+    },
+    "24": {
+     "2024": 2
+    }
+   },
    "mediaPorJanela": {
     "1": {
      "media": 7,
@@ -209,7 +247,7 @@
    "nome": "Av. Augusto de Lima 1075",
    "lat": -19.9225,
    "lon": -43.946556,
-   "contagens": 36,
+   "contagens": 35,
    "anos": [
     2023,
     2024,
@@ -225,27 +263,26 @@
      "2023": 17.4,
      "2024": 34.2,
      "2025": 32
-    },
-    "2": {
-     "2023": 20
+    }
+   },
+   "nPorJanelaAno": {
+    "1": {
+     "2023": 14,
+     "2024": 18,
+     "2025": 3
     }
    },
    "mediaPorJanela": {
     "1": {
      "media": 27.3,
      "n": 35
-    },
-    "2": {
-     "media": 20,
-     "n": 1
     }
    },
    "ultimoAno": "2025",
    "mediaHora": 32,
    "max24h": null,
    "periodos": [
-    1,
-    2
+    1
    ],
    "horaAHora": false,
    "ultimaContagem": "2025-10-15"
@@ -280,6 +317,24 @@
     "24": {
      "2023": 261,
      "2024": 332.7
+    }
+   },
+   "nPorJanelaAno": {
+    "1": {
+     "2023": 3,
+     "2024": 3
+    },
+    "2": {
+     "2023": 3,
+     "2024": 3
+    },
+    "12": {
+     "2023": 3,
+     "2024": 3
+    },
+    "24": {
+     "2023": 3,
+     "2024": 3
     }
    },
    "mediaPorJanela": {
@@ -332,6 +387,11 @@
      "2023": 11.3
     }
    },
+   "nPorJanelaAno": {
+    "1": {
+     "2023": 3
+    }
+   },
    "mediaPorJanela": {
     "1": {
      "media": 11.3,
@@ -362,6 +422,11 @@
    "mediaPorJanelaAno": {
     "1": {
      "2023": 9.7
+    }
+   },
+   "nPorJanelaAno": {
+    "1": {
+     "2023": 3
     }
    },
    "mediaPorJanela": {
@@ -402,7 +467,21 @@
      "2024": 63.3
     },
     "24": {
-     "2024": 97.3
+     "2024": 97.7
+    }
+   },
+   "nPorJanelaAno": {
+    "1": {
+     "2024": 4
+    },
+    "2": {
+     "2024": 3
+    },
+    "12": {
+     "2024": 3
+    },
+    "24": {
+     "2024": 3
     }
    },
    "mediaPorJanela": {
@@ -419,7 +498,7 @@
      "n": 3
     },
     "24": {
-     "media": 97.3,
+     "media": 97.7,
      "n": 3
     }
    },
@@ -435,7 +514,7 @@
     12,
     24
    ],
-   "horaAHora": false,
+   "horaAHora": true,
    "ultimaContagem": "2024-04-25"
   },
   {
@@ -453,6 +532,11 @@
    "mediaPorJanelaAno": {
     "1": {
      "2023": 5.3
+    }
+   },
+   "nPorJanelaAno": {
+    "1": {
+     "2023": 3
     }
    },
    "mediaPorJanela": {
@@ -493,7 +577,21 @@
      "2024": 716.5
     },
     "24": {
-     "2024": 1324
+     "2024": 1460.5
+    }
+   },
+   "nPorJanelaAno": {
+    "1": {
+     "2024": 2
+    },
+    "2": {
+     "2024": 2
+    },
+    "12": {
+     "2024": 2
+    },
+    "24": {
+     "2024": 2
     }
    },
    "mediaPorJanela": {
@@ -510,14 +608,14 @@
      "n": 2
     },
     "24": {
-     "media": 1324,
+     "media": 1460.5,
      "n": 2
     }
    },
    "ultimoAno": "2024",
    "mediaHora": 97.5,
    "max24h": {
-    "ciclistas": 1344,
+    "ciclistas": 1617,
     "data": "2024-08-12"
    },
    "periodos": [
@@ -526,7 +624,7 @@
     12,
     24
    ],
-   "horaAHora": false,
+   "horaAHora": true,
    "ultimaContagem": "2024-08-13"
   },
   {
@@ -546,7 +644,7 @@
      "2024": 94.7
     },
     "2": {
-     "2024": 178.3
+     "2024": 186.7
     },
     "12": {
      "2024": 571.7
@@ -555,13 +653,27 @@
      "2024": 882.3
     }
    },
+   "nPorJanelaAno": {
+    "1": {
+     "2024": 3
+    },
+    "2": {
+     "2024": 3
+    },
+    "12": {
+     "2024": 3
+    },
+    "24": {
+     "2024": 3
+    }
+   },
    "mediaPorJanela": {
     "1": {
      "media": 94.7,
      "n": 3
     },
     "2": {
-     "media": 178.3,
+     "media": 186.7,
      "n": 3
     },
     "12": {
@@ -585,7 +697,7 @@
     12,
     24
    ],
-   "horaAHora": false,
+   "horaAHora": true,
    "ultimaContagem": "2024-10-02"
   },
   {
@@ -593,7 +705,7 @@
    "nome": "Ciclovia Augusto de Lima",
    "lat": -19.921083,
    "lon": -43.952389,
-   "contagens": 41,
+   "contagens": 40,
    "anos": [
     2023,
     2024,
@@ -601,13 +713,13 @@
    ],
    "mediaHoraPorAno": {
     "2023": 8,
-    "2024": 32.4,
+    "2024": 32,
     "2026": 46
    },
    "mediaPorJanelaAno": {
     "1": {
      "2023": 8,
-     "2024": 32.4,
+     "2024": 32,
      "2026": 46
     },
     "2": {
@@ -626,10 +738,32 @@
      "2026": 365.7
     }
    },
+   "nPorJanelaAno": {
+    "1": {
+     "2023": 3,
+     "2024": 4,
+     "2026": 3
+    },
+    "2": {
+     "2023": 3,
+     "2024": 4,
+     "2026": 3
+    },
+    "12": {
+     "2023": 3,
+     "2024": 4,
+     "2026": 3
+    },
+    "24": {
+     "2023": 3,
+     "2024": 4,
+     "2026": 3
+    }
+   },
    "mediaPorJanela": {
     "1": {
-     "media": 29.5,
-     "n": 11
+     "media": 29,
+     "n": 10
     },
     "2": {
      "media": 46.5,
@@ -691,6 +825,24 @@
      "2025": 61.7
     }
    },
+   "nPorJanelaAno": {
+    "1": {
+     "2024": 1,
+     "2025": 6
+    },
+    "2": {
+     "2024": 1,
+     "2025": 6
+    },
+    "12": {
+     "2024": 1,
+     "2025": 6
+    },
+    "24": {
+     "2024": 1,
+     "2025": 6
+    }
+   },
    "mediaPorJanela": {
     "1": {
      "media": 5.3,
@@ -741,6 +893,11 @@
      "2023": 13.3
     }
    },
+   "nPorJanelaAno": {
+    "1": {
+     "2023": 4
+    }
+   },
    "mediaPorJanela": {
     "1": {
      "media": 13.3,
@@ -771,6 +928,11 @@
    "mediaPorJanelaAno": {
     "1": {
      "2023": 13
+    }
+   },
+   "nPorJanelaAno": {
+    "1": {
+     "2023": 2
     }
    },
    "mediaPorJanela": {
@@ -805,6 +967,11 @@
      "2023": 3.3
     }
    },
+   "nPorJanelaAno": {
+    "1": {
+     "2023": 3
+    }
+   },
    "mediaPorJanela": {
     "1": {
      "media": 3.3,
@@ -837,6 +1004,11 @@
      "2023": 6.3
     }
    },
+   "nPorJanelaAno": {
+    "1": {
+     "2023": 3
+    }
+   },
    "mediaPorJanela": {
     "1": {
      "media": 6.3,
@@ -857,49 +1029,67 @@
    "nome": "Rua Alagoas 750",
    "lat": -19.933639,
    "lon": -43.93575,
-   "contagens": 19,
+   "contagens": 23,
    "anos": [
     2023,
     2024
    ],
    "mediaHoraPorAno": {
-    "2023": 6.2,
+    "2023": 6.6,
     "2024": 7
    },
    "mediaPorJanelaAno": {
     "1": {
-     "2023": 6.2,
+     "2023": 6.6,
      "2024": 7
     },
     "2": {
-     "2023": 14,
+     "2023": 14.5,
      "2024": 12
     },
     "12": {
-     "2023": 56.8,
+     "2023": 52.2,
      "2024": 43
     },
     "24": {
-     "2023": 77,
+     "2023": 72,
      "2024": 61
+    }
+   },
+   "nPorJanelaAno": {
+    "1": {
+     "2023": 7,
+     "2024": 1
+    },
+    "2": {
+     "2023": 4,
+     "2024": 1
+    },
+    "12": {
+     "2023": 5,
+     "2024": 1
+    },
+    "24": {
+     "2023": 3,
+     "2024": 1
     }
    },
    "mediaPorJanela": {
     "1": {
-     "media": 6.3,
-     "n": 7
+     "media": 6.6,
+     "n": 8
     },
     "2": {
-     "media": 13.5,
-     "n": 4
-    },
-    "12": {
-     "media": 54,
+     "media": 14,
      "n": 5
     },
+    "12": {
+     "media": 50.7,
+     "n": 6
+    },
     "24": {
-     "media": 71.7,
-     "n": 3
+     "media": 69.3,
+     "n": 4
     }
    },
    "ultimoAno": "2024",
@@ -914,114 +1104,69 @@
     12,
     24
    ],
-   "horaAHora": false,
+   "horaAHora": true,
    "ultimaContagem": "2024-03-27"
-  },
-  {
-   "id": "rua-conceiao-do-para-930",
-   "nome": "Rua Conceião do Pará 930",
-   "lat": -19.8875,
-   "lon": -43.911861,
-   "contagens": 8,
-   "anos": [
-    2023
-   ],
-   "mediaHoraPorAno": {
-    "2023": 20.5
-   },
-   "mediaPorJanelaAno": {
-    "1": {
-     "2023": 20.5
-    },
-    "2": {
-     "2023": 38
-    },
-    "12": {
-     "2023": 104
-    },
-    "24": {
-     "2023": 177.5
-    }
-   },
-   "mediaPorJanela": {
-    "1": {
-     "media": 20.5,
-     "n": 2
-    },
-    "2": {
-     "media": 38,
-     "n": 2
-    },
-    "12": {
-     "media": 104,
-     "n": 2
-    },
-    "24": {
-     "media": 177.5,
-     "n": 2
-    }
-   },
-   "ultimoAno": "2023",
-   "mediaHora": 20.5,
-   "max24h": {
-    "ciclistas": 194,
-    "data": "2023-09-20"
-   },
-   "periodos": [
-    1,
-    2,
-    12,
-    24
-   ],
-   "horaAHora": false,
-   "ultimaContagem": "2023-09-21"
   },
   {
    "id": "rua-conceicao-do-para-930",
    "nome": "Rua Conceição do Pará 930",
    "lat": -19.8875,
    "lon": -43.911861,
-   "contagens": 8,
+   "contagens": 4,
    "anos": [
     2023
    ],
    "mediaHoraPorAno": {
-    "2023": 22.5
+    "2023": 24
    },
    "mediaPorJanelaAno": {
     "1": {
-     "2023": 22.5
+     "2023": 24
     },
     "2": {
-     "2023": 45.5
+     "2023": 42
     },
     "12": {
      "2023": 112
     },
     "24": {
-     "2023": 170.5
+     "2023": 173
+    }
+   },
+   "nPorJanelaAno": {
+    "1": {
+     "2023": 1
+    },
+    "2": {
+     "2023": 1
+    },
+    "12": {
+     "2023": 1
+    },
+    "24": {
+     "2023": 1
     }
    },
    "mediaPorJanela": {
     "1": {
-     "media": 22.5,
-     "n": 2
+     "media": 24,
+     "n": 1
     },
     "2": {
-     "media": 45.5,
-     "n": 2
+     "media": 42,
+     "n": 1
     },
     "12": {
      "media": 112,
-     "n": 2
+     "n": 1
     },
     "24": {
-     "media": 170.5,
-     "n": 2
+     "media": 173,
+     "n": 1
     }
    },
    "ultimoAno": "2023",
-   "mediaHora": 22.5,
+   "mediaHora": 24,
    "max24h": {
     "ciclistas": 173,
     "data": "2023-09-13"
@@ -1033,7 +1178,7 @@
     24
    ],
    "horaAHora": false,
-   "ultimaContagem": "2023-09-14"
+   "ultimaContagem": "2023-09-13"
   },
   {
    "id": "rua-espirito-santo-1682",
@@ -1050,6 +1195,11 @@
    "mediaPorJanelaAno": {
     "1": {
      "2023": 0
+    }
+   },
+   "nPorJanelaAno": {
+    "1": {
+     "2023": 2
     }
    },
    "mediaPorJanela": {
@@ -1090,7 +1240,21 @@
      "2024": 23.5
     },
     "24": {
-     "2024": 42
+     "2024": 41.5
+    }
+   },
+   "nPorJanelaAno": {
+    "1": {
+     "2024": 2
+    },
+    "2": {
+     "2024": 2
+    },
+    "12": {
+     "2024": 2
+    },
+    "24": {
+     "2024": 2
     }
    },
    "mediaPorJanela": {
@@ -1107,7 +1271,7 @@
      "n": 2
     },
     "24": {
-     "media": 42,
+     "media": 41.5,
      "n": 2
     }
    },
@@ -1123,7 +1287,7 @@
     12,
     24
    ],
-   "horaAHora": false,
+   "horaAHora": true,
    "ultimaContagem": "2024-08-21"
   },
   {
@@ -1141,6 +1305,11 @@
    "mediaPorJanelaAno": {
     "1": {
      "2023": 7
+    }
+   },
+   "nPorJanelaAno": {
+    "1": {
+     "2023": 3
     }
    },
    "mediaPorJanela": {
@@ -1163,7 +1332,7 @@
    "nome": "Rua Sergipe 837",
    "lat": -19.933222,
    "lon": -43.936972,
-   "contagens": 29,
+   "contagens": 28,
    "anos": [
     2023,
     2024
@@ -1178,7 +1347,7 @@
      "2024": 1.7
     },
     "2": {
-     "2023": 5,
+     "2023": 4.5,
      "2024": 6
     },
     "12": {
@@ -1190,14 +1359,32 @@
      "2024": 38
     }
    },
+   "nPorJanelaAno": {
+    "1": {
+     "2023": 13,
+     "2024": 3
+    },
+    "2": {
+     "2023": 2,
+     "2024": 2
+    },
+    "12": {
+     "2023": 2,
+     "2024": 2
+    },
+    "24": {
+     "2023": 2,
+     "2024": 2
+    }
+   },
    "mediaPorJanela": {
     "1": {
      "media": 1.4,
      "n": 16
     },
     "2": {
-     "media": 5.4,
-     "n": 5
+     "media": 5.3,
+     "n": 4
     },
     "12": {
      "media": 28.8,
@@ -1238,6 +1425,11 @@
    "mediaPorJanelaAno": {
     "1": {
      "2023": 2.3
+    }
+   },
+   "nPorJanelaAno": {
+    "1": {
+     "2023": 3
     }
    },
    "mediaPorJanela": {
@@ -1281,6 +1473,20 @@
      "2024": 40
     }
    },
+   "nPorJanelaAno": {
+    "1": {
+     "2024": 1
+    },
+    "2": {
+     "2024": 1
+    },
+    "12": {
+     "2024": 1
+    },
+    "24": {
+     "2024": 1
+    }
+   },
    "mediaPorJanela": {
     "1": {
      "media": 3,
@@ -1313,6 +1519,79 @@
    ],
    "horaAHora": false,
    "ultimaContagem": "2024-04-24"
+  },
+  {
+   "id": "via-710-rua-conceiao-do-para-930",
+   "nome": "Via 710 - Rua Conceião do Pará 930",
+   "lat": -19.8875,
+   "lon": -43.911861,
+   "contagens": 12,
+   "anos": [
+    2023
+   ],
+   "mediaHoraPorAno": {
+    "2023": 20.7
+   },
+   "mediaPorJanelaAno": {
+    "1": {
+     "2023": 20.7
+    },
+    "2": {
+     "2023": 41.7
+    },
+    "12": {
+     "2023": 106.7
+    },
+    "24": {
+     "2023": 174.3
+    }
+   },
+   "nPorJanelaAno": {
+    "1": {
+     "2023": 3
+    },
+    "2": {
+     "2023": 3
+    },
+    "12": {
+     "2023": 3
+    },
+    "24": {
+     "2023": 3
+    }
+   },
+   "mediaPorJanela": {
+    "1": {
+     "media": 20.7,
+     "n": 3
+    },
+    "2": {
+     "media": 41.7,
+     "n": 3
+    },
+    "12": {
+     "media": 106.7,
+     "n": 3
+    },
+    "24": {
+     "media": 174.3,
+     "n": 3
+    }
+   },
+   "ultimoAno": "2023",
+   "mediaHora": 20.7,
+   "max24h": {
+    "ciclistas": 194,
+    "data": "2023-09-20"
+   },
+   "periodos": [
+    1,
+    2,
+    12,
+    24
+   ],
+   "horaAHora": true,
+   "ultimaContagem": "2023-09-21"
   }
  ],
  "contagens": [
@@ -1325,18 +1604,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
-  },
-  {
-   "data": "2023-04-27",
-   "periodo": 2,
-   "local": "av-augusto-de-lima-1075",
-   "ciclistas": 20,
-   "tipo": "Presencial",
-   "fonte": [
-    "Cristiano Scarpelli"
-   ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-05-16",
@@ -1347,7 +1615,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-05-16",
@@ -1358,7 +1626,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-05-17",
@@ -1369,7 +1637,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-05-18",
@@ -1380,7 +1648,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-05-22",
@@ -1391,7 +1659,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-05-30",
@@ -1402,7 +1670,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-05-31",
@@ -1413,7 +1681,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-06-01",
@@ -1424,7 +1692,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-06-05",
@@ -1435,7 +1703,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-06-06",
@@ -1447,7 +1715,7 @@
     "Cristiano Scarpelli",
     "Vandré Guardieiro"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-06-12",
@@ -1458,7 +1726,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-06-13",
@@ -1469,7 +1737,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-06-13",
@@ -1480,7 +1748,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-06-14",
@@ -1491,7 +1759,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-06-15",
@@ -1502,7 +1770,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-06-19",
@@ -1513,7 +1781,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-06-20",
@@ -1524,7 +1792,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-06-22",
@@ -1535,7 +1803,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-06-27",
@@ -1546,7 +1814,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-06-28",
@@ -1557,7 +1825,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-07-04",
@@ -1568,7 +1836,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-07-04",
@@ -1579,7 +1847,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-07-06",
@@ -1590,7 +1858,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-07-10",
@@ -1601,7 +1869,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-07-11",
@@ -1612,7 +1880,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-07-13",
@@ -1623,7 +1891,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-07-13",
@@ -1634,7 +1902,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-01",
@@ -1645,7 +1913,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-02",
@@ -1656,7 +1924,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-02",
@@ -1667,7 +1935,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-03",
@@ -1678,7 +1946,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-03",
@@ -1689,7 +1957,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-03",
@@ -1700,7 +1968,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-07",
@@ -1711,7 +1979,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-07",
@@ -1722,7 +1990,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-08",
@@ -1733,7 +2001,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-08",
@@ -1744,7 +2012,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-08",
@@ -1755,18 +2023,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
-  },
-  {
-   "data": "2023-08-08",
-   "periodo": 2,
-   "local": "rua-sergipe-837",
-   "ciclistas": 6,
-   "tipo": "Vídeo",
-   "fonte": [
-    "Cristiano Scarpelli"
-   ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-09",
@@ -1777,7 +2034,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-09",
@@ -1788,7 +2045,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-10",
@@ -1799,7 +2056,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-10",
@@ -1810,7 +2067,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-16",
@@ -1821,7 +2078,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-17",
@@ -1834,7 +2091,7 @@
     "Gil Sotero",
     "Wilson"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-17",
@@ -1889,7 +2146,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-22",
@@ -1900,7 +2157,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-22",
@@ -1911,7 +2168,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-22",
@@ -1922,7 +2179,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-23",
@@ -1933,7 +2190,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-23",
@@ -1944,7 +2201,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-23",
@@ -1955,7 +2212,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-24",
@@ -1966,7 +2223,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-24",
@@ -1977,7 +2234,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-25",
@@ -1988,7 +2245,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-08-30",
@@ -1999,7 +2256,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-09-04",
@@ -2054,7 +2311,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-09-11",
@@ -2065,7 +2322,7 @@
    "fonte": [
     "Túlio Jansen"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-09-11",
@@ -2076,7 +2333,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-09-13",
@@ -2085,8 +2342,7 @@
    "ciclistas": 24,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Júlia Pedrosa"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2097,8 +2353,7 @@
    "ciclistas": 42,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Júlia Pedrosa"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2109,8 +2364,7 @@
    "ciclistas": 112,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Júlia Pedrosa"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2121,8 +2375,7 @@
    "ciclistas": 173,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Júlia Pedrosa"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2135,55 +2388,51 @@
    "fonte": [
     "Túlio Jansen"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-09-14",
    "periodo": 1,
-   "local": "rua-conceicao-do-para-930",
+   "local": "via-710-rua-conceiao-do-para-930",
    "ciclistas": 21,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Júlia Pedrosa"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-09-14",
    "periodo": 2,
-   "local": "rua-conceicao-do-para-930",
+   "local": "via-710-rua-conceiao-do-para-930",
    "ciclistas": 49,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Júlia Pedrosa"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-09-14",
    "periodo": 12,
-   "local": "rua-conceicao-do-para-930",
+   "local": "via-710-rua-conceiao-do-para-930",
    "ciclistas": 112,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Júlia Pedrosa"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-09-14",
    "periodo": 24,
-   "local": "rua-conceicao-do-para-930",
+   "local": "via-710-rua-conceiao-do-para-930",
    "ciclistas": 168,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Júlia Pedrosa"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-09-18",
@@ -2194,7 +2443,7 @@
    "fonte": [
     "Túlio Jansen"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-09-19",
@@ -2205,103 +2454,95 @@
    "fonte": [
     "Túlio Jansen"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-09-20",
    "periodo": 1,
-   "local": "rua-conceiao-do-para-930",
+   "local": "via-710-rua-conceiao-do-para-930",
    "ciclistas": 23,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Júlia Pedrosa"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-09-20",
    "periodo": 2,
-   "local": "rua-conceiao-do-para-930",
+   "local": "via-710-rua-conceiao-do-para-930",
    "ciclistas": 40,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Júlia Pedrosa"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-09-20",
    "periodo": 12,
-   "local": "rua-conceiao-do-para-930",
+   "local": "via-710-rua-conceiao-do-para-930",
    "ciclistas": 109,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Júlia Pedrosa"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-09-20",
    "periodo": 24,
-   "local": "rua-conceiao-do-para-930",
+   "local": "via-710-rua-conceiao-do-para-930",
    "ciclistas": 194,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Júlia Pedrosa"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-09-21",
    "periodo": 1,
-   "local": "rua-conceiao-do-para-930",
+   "local": "via-710-rua-conceiao-do-para-930",
    "ciclistas": 18,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Júlia Pedrosa"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-09-21",
    "periodo": 2,
-   "local": "rua-conceiao-do-para-930",
+   "local": "via-710-rua-conceiao-do-para-930",
    "ciclistas": 36,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Júlia Pedrosa"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-09-21",
    "periodo": 12,
-   "local": "rua-conceiao-do-para-930",
+   "local": "via-710-rua-conceiao-do-para-930",
    "ciclistas": 99,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Júlia Pedrosa"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-09-21",
    "periodo": 24,
-   "local": "rua-conceiao-do-para-930",
+   "local": "via-710-rua-conceiao-do-para-930",
    "ciclistas": 161,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Júlia Pedrosa"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-09-25",
@@ -2314,7 +2555,7 @@
     "Túlio Macedo",
     "Júlio Lana"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-09-28",
@@ -2325,7 +2566,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-09-28",
@@ -2336,7 +2577,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-10-02",
@@ -2347,7 +2588,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-10-03",
@@ -2358,7 +2599,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-10-04",
@@ -2369,7 +2610,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-10-04",
@@ -2380,7 +2621,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-10-05",
@@ -2392,7 +2633,51 @@
     "Cristiano Scarpelli",
     "Hélio Filho"
    ],
-   "derivada": false
+   "derivada": true
+  },
+  {
+   "data": "2023-10-06",
+   "periodo": 1,
+   "local": "rua-alagoas-750",
+   "ciclistas": 9,
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ],
+   "derivada": true
+  },
+  {
+   "data": "2023-10-06",
+   "periodo": 2,
+   "local": "rua-alagoas-750",
+   "ciclistas": 16,
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ],
+   "derivada": true
+  },
+  {
+   "data": "2023-10-06",
+   "periodo": 12,
+   "local": "rua-alagoas-750",
+   "ciclistas": 44,
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ],
+   "derivada": true
+  },
+  {
+   "data": "2023-10-06",
+   "periodo": 24,
+   "local": "rua-alagoas-750",
+   "ciclistas": 62,
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ],
+   "derivada": true
   },
   {
    "data": "2023-10-16",
@@ -2401,8 +2686,7 @@
    "ciclistas": 21,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2413,8 +2697,7 @@
    "ciclistas": 32,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2425,8 +2708,7 @@
    "ciclistas": 128,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2437,8 +2719,7 @@
    "ciclistas": 299,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2451,7 +2732,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-10-16",
@@ -2460,8 +2741,7 @@
    "ciclistas": 9,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2472,8 +2752,7 @@
    "ciclistas": 17,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2484,8 +2763,7 @@
    "ciclistas": 77,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2496,8 +2774,7 @@
    "ciclistas": 105,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2508,8 +2785,7 @@
    "ciclistas": 17,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2520,8 +2796,7 @@
    "ciclistas": 30,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2532,8 +2807,7 @@
    "ciclistas": 111,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2544,8 +2818,7 @@
    "ciclistas": 249,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2556,8 +2829,7 @@
    "ciclistas": 8,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2568,8 +2840,7 @@
    "ciclistas": 16,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2580,8 +2851,7 @@
    "ciclistas": 62,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2592,8 +2862,7 @@
    "ciclistas": 98,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2606,7 +2875,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-10-19",
@@ -2615,8 +2884,7 @@
    "ciclistas": 16,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2627,8 +2895,7 @@
    "ciclistas": 30,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2639,8 +2906,7 @@
    "ciclistas": 121,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2651,8 +2917,7 @@
    "ciclistas": 235,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2663,8 +2928,7 @@
    "ciclistas": 7,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2675,8 +2939,7 @@
    "ciclistas": 14,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2687,8 +2950,7 @@
    "ciclistas": 62,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2699,8 +2961,7 @@
    "ciclistas": 74,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -2757,7 +3018,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-11-07",
@@ -2768,18 +3029,18 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-11-07",
    "periodo": 12,
    "local": "rua-alagoas-750",
-   "ciclistas": 71,
+   "ciclistas": 61,
    "tipo": "Vídeo",
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-11-07",
@@ -2790,7 +3051,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-11-08",
@@ -2801,7 +3062,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-11-08",
@@ -2812,7 +3073,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-11-08",
@@ -2823,7 +3084,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-11-08",
@@ -2834,7 +3095,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2023-11-08",
@@ -3010,7 +3271,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-03-27",
@@ -3021,7 +3282,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-03-27",
@@ -3032,7 +3293,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-03-27",
@@ -3043,7 +3304,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-04-03",
@@ -3052,8 +3313,7 @@
    "ciclistas": 22,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Adelina"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -3064,8 +3324,7 @@
    "ciclistas": 37,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Adelina"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -3076,8 +3335,7 @@
    "ciclistas": 123,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Adelina"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -3088,8 +3346,7 @@
    "ciclistas": 186,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Adelina"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -3100,8 +3357,7 @@
    "ciclistas": 11,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Adelina"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -3112,8 +3368,7 @@
    "ciclistas": 33,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Adelina"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -3124,8 +3379,7 @@
    "ciclistas": 127,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Adelina"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -3136,8 +3390,7 @@
    "ciclistas": 193,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Adelina"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -3151,7 +3404,7 @@
     "Cristiano Scarpelli",
     "Túlio Macedo"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-04-09",
@@ -3204,8 +3457,7 @@
    "ciclistas": 14,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Adelina"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -3216,8 +3468,7 @@
    "ciclistas": 33,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Adelina"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -3228,8 +3479,7 @@
    "ciclistas": 147,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Adelina"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -3240,8 +3490,7 @@
    "ciclistas": 212,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Adelina"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -3254,7 +3503,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-04-22",
@@ -3267,7 +3516,7 @@
     "Túlio Macedo",
     "Alexandre"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-04-22",
@@ -3278,7 +3527,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-04-23",
@@ -3287,10 +3536,9 @@
    "ciclistas": 10,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Sinjus"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-04-23",
@@ -3299,10 +3547,9 @@
    "ciclistas": 18,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Sinjus"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-04-23",
@@ -3311,10 +3558,9 @@
    "ciclistas": 52,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Sinjus"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-04-23",
@@ -3323,10 +3569,9 @@
    "ciclistas": 85,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Sinjus"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-04-24",
@@ -3335,10 +3580,9 @@
    "ciclistas": 14,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Sinjus"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-04-24",
@@ -3347,10 +3591,9 @@
    "ciclistas": 26,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Sinjus"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-04-24",
@@ -3359,22 +3602,20 @@
    "ciclistas": 73,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Sinjus"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-04-24",
    "periodo": 24,
    "local": "av-joao-pinheiro-100",
-   "ciclistas": 102,
+   "ciclistas": 103,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Sinjus"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-04-24",
@@ -3427,10 +3668,9 @@
    "ciclistas": 7,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Sinjus"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-04-25",
@@ -3439,10 +3679,9 @@
    "ciclistas": 15,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Sinjus"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-04-25",
@@ -3451,10 +3690,9 @@
    "ciclistas": 65,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Sinjus"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-04-25",
@@ -3463,10 +3701,9 @@
    "ciclistas": 105,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Sinjus"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-05-06",
@@ -3479,7 +3716,7 @@
     "Túlio Macedo",
     "Alexandre"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-06-03",
@@ -3593,10 +3830,9 @@
    "ciclistas": 108,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Bike Mania"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-08-12",
@@ -3605,10 +3841,9 @@
    "ciclistas": 203,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Bike Mania"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-08-12",
@@ -3617,22 +3852,20 @@
    "ciclistas": 703,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Bike Mania"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-08-12",
    "periodo": 24,
    "local": "av-otacilio-negrao-de-lima-14370",
-   "ciclistas": 1344,
+   "ciclistas": 1617,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Bike Mania"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-08-13",
@@ -3641,10 +3874,9 @@
    "ciclistas": 87,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Bike Mania"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-08-13",
@@ -3653,10 +3885,9 @@
    "ciclistas": 183,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Bike Mania"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-08-13",
@@ -3665,10 +3896,9 @@
    "ciclistas": 730,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Bike Mania"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-08-13",
@@ -3677,10 +3907,9 @@
    "ciclistas": 1304,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Bike Mania"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-08-20",
@@ -3689,10 +3918,9 @@
    "ciclistas": 3,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Mateus Proença"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-08-20",
@@ -3701,10 +3929,9 @@
    "ciclistas": 6,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Mateus Proença"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-08-20",
@@ -3713,22 +3940,20 @@
    "ciclistas": 22,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Mateus Proença"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-08-20",
    "periodo": 24,
    "local": "rua-pernambuco-453",
-   "ciclistas": 37,
+   "ciclistas": 36,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Mateus Proença"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-08-21",
@@ -3737,10 +3962,9 @@
    "ciclistas": 8,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Mateus Proença"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-08-21",
@@ -3749,10 +3973,9 @@
    "ciclistas": 12,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Mateus Proença"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-08-21",
@@ -3761,10 +3984,9 @@
    "ciclistas": 25,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Mateus Proença"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-08-21",
@@ -3773,10 +3995,9 @@
    "ciclistas": 47,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Mateus Proença"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-09-02",
@@ -3814,26 +4035,13 @@
    "derivada": false
   },
   {
-   "data": "2024-09-10",
-   "periodo": 1,
-   "local": "ciclovia-augusto-de-lima",
-   "ciclistas": 34,
-   "tipo": "Vídeo",
-   "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
-   ],
-   "derivada": false
-  },
-  {
    "data": "2024-09-11",
    "periodo": 1,
    "local": "av-augusto-de-lima-1674",
    "ciclistas": 43,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -3844,8 +4052,7 @@
    "ciclistas": 70,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -3856,8 +4063,7 @@
    "ciclistas": 268,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -3868,8 +4074,7 @@
    "ciclistas": 369,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -3880,10 +4085,9 @@
    "ciclistas": 31,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-09-11",
@@ -3892,10 +4096,9 @@
    "ciclistas": 52,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-09-11",
@@ -3904,10 +4107,9 @@
    "ciclistas": 178,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-09-11",
@@ -3916,10 +4118,9 @@
    "ciclistas": 268,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-09-12",
@@ -3928,8 +4129,7 @@
    "ciclistas": 33,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -3940,8 +4140,7 @@
    "ciclistas": 55,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -3952,8 +4151,7 @@
    "ciclistas": 227,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -3964,8 +4162,7 @@
    "ciclistas": 314,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -3976,10 +4173,9 @@
    "ciclistas": 27,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-09-12",
@@ -3988,10 +4184,9 @@
    "ciclistas": 43,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-09-12",
@@ -4000,10 +4195,9 @@
    "ciclistas": 187,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-09-12",
@@ -4012,10 +4206,9 @@
    "ciclistas": 248,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-09-13",
@@ -4046,8 +4239,7 @@
    "ciclistas": 43,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -4058,8 +4250,7 @@
    "ciclistas": 62,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -4070,8 +4261,7 @@
    "ciclistas": 246,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -4082,8 +4272,7 @@
    "ciclistas": 315,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": false
   },
@@ -4094,10 +4283,9 @@
    "ciclistas": 33,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-09-16",
@@ -4106,10 +4294,9 @@
    "ciclistas": 48,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-09-16",
@@ -4118,10 +4305,9 @@
    "ciclistas": 185,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-09-16",
@@ -4130,10 +4316,9 @@
    "ciclistas": 246,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-09-17",
@@ -4142,10 +4327,9 @@
    "ciclistas": 37,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-09-17",
@@ -4154,10 +4338,9 @@
    "ciclistas": 51,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-09-17",
@@ -4166,10 +4349,9 @@
    "ciclistas": 162,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-09-17",
@@ -4178,10 +4360,9 @@
    "ciclistas": 290,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-09-23",
@@ -4193,7 +4374,7 @@
     "Cristiano Scarpelli",
     "Túlio Macedo"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-09-25",
@@ -4204,7 +4385,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-09-30",
@@ -4213,10 +4394,9 @@
    "ciclistas": 95,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Patty Nogueira"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-09-30",
@@ -4225,10 +4405,9 @@
    "ciclistas": 181,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Patty Nogueira"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-09-30",
@@ -4237,10 +4416,9 @@
    "ciclistas": 553,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Patty Nogueira"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-09-30",
@@ -4249,10 +4427,9 @@
    "ciclistas": 853,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Patty Nogueira"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-10-01",
@@ -4261,10 +4438,9 @@
    "ciclistas": 104,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Patty Nogueira"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-10-01",
@@ -4273,10 +4449,9 @@
    "ciclistas": 205,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Patty Nogueira"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-10-01",
@@ -4285,10 +4460,9 @@
    "ciclistas": 603,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Patty Nogueira"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-10-01",
@@ -4297,10 +4471,9 @@
    "ciclistas": 966,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Patty Nogueira"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-10-02",
@@ -4309,22 +4482,20 @@
    "ciclistas": 85,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Patty Nogueira"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-10-02",
    "periodo": 2,
    "local": "avenida-dos-andradas",
-   "ciclistas": 149,
+   "ciclistas": 174,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Patty Nogueira"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-10-02",
@@ -4333,10 +4504,9 @@
    "ciclistas": 559,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Patty Nogueira"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-10-02",
@@ -4345,10 +4515,9 @@
    "ciclistas": 828,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Patty Nogueira"
+    "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2024-11-27",
@@ -4359,7 +4528,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2025-02-06",
@@ -4546,7 +4715,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2025-06-02",
@@ -4645,7 +4814,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2025-10-15",
@@ -4656,7 +4825,7 @@
    "fonte": [
     "Cristiano Scarpelli"
    ],
-   "derivada": false
+   "derivada": true
   },
   {
    "data": "2026-09-24",
@@ -4665,8 +4834,7 @@
    "ciclistas": 49,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": true
   },
@@ -4677,8 +4845,7 @@
    "ciclistas": 81,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": true
   },
@@ -4689,8 +4856,7 @@
    "ciclistas": 265,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": true
   },
@@ -4701,8 +4867,7 @@
    "ciclistas": 380,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": true
   },
@@ -4713,8 +4878,7 @@
    "ciclistas": 45,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": true
   },
@@ -4725,8 +4889,7 @@
    "ciclistas": 65,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": true
   },
@@ -4737,8 +4900,7 @@
    "ciclistas": 216,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": true
   },
@@ -4749,8 +4911,7 @@
    "ciclistas": 337,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": true
   },
@@ -4761,8 +4922,7 @@
    "ciclistas": 44,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": true
   },
@@ -4773,8 +4933,7 @@
    "ciclistas": 78,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": true
   },
@@ -4785,8 +4944,7 @@
    "ciclistas": 263,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": true
   },
@@ -4797,13 +4955,726 @@
    "ciclistas": 380,
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ],
    "derivada": true
   }
  ],
  "perfis": [
+  {
+   "local": "via-710-rua-conceiao-do-para-930",
+   "data": "2023-09-14",
+   "horas": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    16,
+    23,
+    10,
+    6,
+    5,
+    2,
+    4,
+    2,
+    2,
+    4,
+    5,
+    28,
+    21,
+    11,
+    19,
+    3,
+    4,
+    0
+   ],
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ]
+  },
+  {
+   "local": "via-710-rua-conceiao-do-para-930",
+   "data": "2023-09-20",
+   "horas": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    4,
+    23,
+    13,
+    18,
+    11,
+    4,
+    5,
+    3,
+    1,
+    0,
+    10,
+    4,
+    17,
+    23,
+    25,
+    16,
+    11,
+    2,
+    2
+   ],
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ]
+  },
+  {
+   "local": "via-710-rua-conceiao-do-para-930",
+   "data": "2023-09-21",
+   "horas": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    17,
+    19,
+    8,
+    11,
+    6,
+    1,
+    7,
+    5,
+    1,
+    1,
+    4,
+    18,
+    18,
+    14,
+    19,
+    6,
+    2,
+    2
+   ],
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ]
+  },
+  {
+   "local": "rua-alagoas-750",
+   "data": "2023-10-06",
+   "horas": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    5,
+    1,
+    4,
+    2,
+    1,
+    2,
+    4,
+    1,
+    3,
+    5,
+    7,
+    9,
+    4,
+    4,
+    7,
+    1,
+    0
+   ],
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ]
+  },
+  {
+   "local": "rua-alagoas-750",
+   "data": "2023-11-07",
+   "horas": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    5,
+    8,
+    3,
+    5,
+    2,
+    3,
+    3,
+    4,
+    5,
+    8,
+    7,
+    10,
+    3,
+    10,
+    2,
+    3,
+    2,
+    2
+   ],
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ]
+  },
+  {
+   "local": "rua-alagoas-750",
+   "data": "2023-11-08",
+   "horas": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    5,
+    3,
+    4,
+    2,
+    8,
+    2,
+    3,
+    2,
+    3,
+    5,
+    7,
+    6,
+    5,
+    5,
+    1,
+    2,
+    2
+   ],
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ]
+  },
+  {
+   "local": "rua-alagoas-750",
+   "data": "2024-03-27",
+   "horas": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    5,
+    2,
+    4,
+    3,
+    2,
+    3,
+    1,
+    3,
+    2,
+    6,
+    5,
+    7,
+    3,
+    5,
+    3,
+    0,
+    3
+   ],
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ]
+  },
+  {
+   "local": "av-joao-pinheiro-100",
+   "data": "2024-04-23",
+   "horas": [
+    2,
+    0,
+    0,
+    0,
+    1,
+    0,
+    2,
+    1,
+    6,
+    6,
+    2,
+    4,
+    5,
+    0,
+    2,
+    3,
+    5,
+    8,
+    10,
+    4,
+    7,
+    10,
+    6,
+    1
+   ],
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ]
+  },
+  {
+   "local": "av-joao-pinheiro-100",
+   "data": "2024-04-24",
+   "horas": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    3,
+    7,
+    1,
+    3,
+    5,
+    7,
+    2,
+    5,
+    5,
+    9,
+    12,
+    14,
+    9,
+    7,
+    9,
+    1,
+    0
+   ],
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ]
+  },
+  {
+   "local": "av-joao-pinheiro-100",
+   "data": "2024-04-25",
+   "horas": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    3,
+    2,
+    4,
+    9,
+    2,
+    11,
+    6,
+    6,
+    5,
+    3,
+    2,
+    8,
+    7,
+    7,
+    16,
+    4,
+    7,
+    2
+   ],
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ]
+  },
+  {
+   "local": "av-otacilio-negrao-de-lima-14370",
+   "data": "2024-08-12",
+   "horas": [
+    9,
+    0,
+    0,
+    0,
+    3,
+    36,
+    45,
+    59,
+    71,
+    72,
+    79,
+    32,
+    22,
+    30,
+    21,
+    43,
+    71,
+    95,
+    108,
+    158,
+    525,
+    100,
+    31,
+    7
+   ],
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ]
+  },
+  {
+   "local": "av-otacilio-negrao-de-lima-14370",
+   "data": "2024-08-13",
+   "horas": [
+    4,
+    1,
+    0,
+    0,
+    5,
+    87,
+    123,
+    78,
+    76,
+    82,
+    74,
+    56,
+    40,
+    22,
+    18,
+    46,
+    55,
+    96,
+    87,
+    127,
+    152,
+    61,
+    12,
+    2
+   ],
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ]
+  },
+  {
+   "local": "rua-pernambuco-453",
+   "data": "2024-08-20",
+   "horas": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    3,
+    1,
+    1,
+    0,
+    4,
+    0,
+    0,
+    0,
+    4,
+    2,
+    3,
+    2,
+    3,
+    3,
+    6,
+    0,
+    1,
+    1,
+    0
+   ],
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ]
+  },
+  {
+   "local": "rua-pernambuco-453",
+   "data": "2024-08-21",
+   "horas": [
+    0,
+    0,
+    0,
+    3,
+    1,
+    2,
+    3,
+    1,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    2,
+    3,
+    5,
+    4,
+    8,
+    1,
+    5,
+    4,
+    2,
+    1
+   ],
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ]
+  },
+  {
+   "local": "ciclovia-augusto-de-lima",
+   "data": "2024-09-11",
+   "horas": [
+    1,
+    0,
+    3,
+    0,
+    0,
+    1,
+    8,
+    22,
+    28,
+    13,
+    8,
+    10,
+    5,
+    9,
+    11,
+    11,
+    9,
+    21,
+    31,
+    17,
+    16,
+    34,
+    4,
+    6
+   ],
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ]
+  },
+  {
+   "local": "ciclovia-augusto-de-lima",
+   "data": "2024-09-12",
+   "horas": [
+    2,
+    0,
+    1,
+    0,
+    0,
+    1,
+    7,
+    13,
+    28,
+    27,
+    8,
+    9,
+    10,
+    13,
+    12,
+    8,
+    16,
+    16,
+    27,
+    8,
+    18,
+    10,
+    8,
+    6
+   ],
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ]
+  },
+  {
+   "local": "ciclovia-augusto-de-lima",
+   "data": "2024-09-16",
+   "horas": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    3,
+    4,
+    22,
+    23,
+    5,
+    13,
+    15,
+    13,
+    8,
+    17,
+    7,
+    14,
+    15,
+    33,
+    19,
+    13,
+    14,
+    4,
+    3
+   ],
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ]
+  },
+  {
+   "local": "ciclovia-augusto-de-lima",
+   "data": "2024-09-17",
+   "horas": [
+    2,
+    1,
+    1,
+    0,
+    0,
+    4,
+    11,
+    16,
+    24,
+    11,
+    5,
+    10,
+    7,
+    9,
+    8,
+    7,
+    14,
+    14,
+    37,
+    17,
+    69,
+    12,
+    11,
+    0
+   ],
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ]
+  },
+  {
+   "local": "avenida-dos-andradas",
+   "data": "2024-09-30",
+   "horas": [
+    5,
+    1,
+    0,
+    1,
+    1,
+    18,
+    59,
+    60,
+    67,
+    41,
+    32,
+    33,
+    19,
+    28,
+    14,
+    31,
+    47,
+    86,
+    95,
+    83,
+    63,
+    32,
+    31,
+    6
+   ],
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ]
+  },
+  {
+   "local": "avenida-dos-andradas",
+   "data": "2024-10-01",
+   "horas": [
+    6,
+    3,
+    1,
+    1,
+    3,
+    18,
+    74,
+    77,
+    76,
+    50,
+    30,
+    27,
+    20,
+    30,
+    16,
+    32,
+    40,
+    101,
+    104,
+    85,
+    76,
+    58,
+    31,
+    7
+   ],
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ]
+  },
+  {
+   "local": "avenida-dos-andradas",
+   "data": "2024-10-02",
+   "horas": [
+    4,
+    1,
+    1,
+    2,
+    0,
+    18,
+    63,
+    83,
+    77,
+    42,
+    34,
+    21,
+    21,
+    33,
+    13,
+    13,
+    48,
+    89,
+    85,
+    64,
+    55,
+    22,
+    23,
+    16
+   ],
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ]
+  },
   {
    "local": "ciclovia-augusto-de-lima",
    "data": "2026-09-24",
@@ -4835,8 +5706,7 @@
    ],
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ]
   },
   {
@@ -4870,8 +5740,7 @@
    ],
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ]
   },
   {
@@ -4905,10 +5774,11 @@
    ],
    "tipo": "Vídeo",
    "fonte": [
-    "Cristiano Scarpelli",
-    "Marco Túlio"
+    "Cristiano Scarpelli"
    ]
   }
  ],
- "avisos": []
+ "avisos": [
+  "07/11/2023 Rua Alagoas 750, 12 h: planilha diz 71, soma das horas dá 61"
+ ]
 }
