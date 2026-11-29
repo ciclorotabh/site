@@ -22,6 +22,12 @@
   --mint: #9fe3e4;
   --y2023: #c47f00;
   --y2024: #008c99;
+  /* Versões escuras das cores dos anos para texto (contraste AA no branco). */
+  --y2023-ink: #8a5800;
+  --y2024-ink: #006b73;
+  /* Variação: verde sobe, vermelho desce (o sinal + e − também diz). */
+  --up: #1a7a36;
+  --down: #b3261e;
   --font-display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
   --font-body: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --wrap: 1200px;

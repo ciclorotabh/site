@@ -56,9 +56,12 @@ const atual = (href: string) => path === href || path.startsWith(href);
     )}
     <header class="site-header">
       <div class="wrap header-row">
-        <a href="/" class="brand" aria-label={`${SITE.name}, página inicial`}>
+        <a href="/" class="brand" aria-label={`${SITE.name}, por ${SITE.owner}, página inicial`}>
           <Logo />
-          <span class="brand-name">CicloRota <span>BH</span></span>
+          <span class="brand-text">
+            <span class="brand-name">CicloRota <span>BH</span></span>
+            <span class="brand-by">por {SITE.owner}</span>
+          </span>
         </a>
         <nav aria-label="Principal" class="nav">
           {NAV.map((item) => (
@@ -109,6 +112,10 @@ const atual = (href: string) => path === href || path.startsWith(href);
   .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
   .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 30px; letter-spacing: 0.01em; }
   .brand-name span { color: var(--accent); }
+  /* "por Cristiano Scarpelli" embaixo do nome (pedido dele em 29/11/2026, para tornar o nome conhecido). */
+  .brand-text { display: flex; flex-direction: column; }
+  .brand-name { line-height: 1; }
+  .brand-by { font-size: 15px; font-weight: 500; color: var(--ink-2); line-height: 1.2; margin-top: 3px; }
   .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; font-weight: 500; font-size: 17px; }
   .nav a { color: var(--ink); text-decoration: none; padding: 10px 0; }
   .nav a[aria-current='page'] { color: var(--accent); text-decoration: underline; text-underline-offset: 6px; font-weight: 600; }

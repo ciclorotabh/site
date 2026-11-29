@@ -101,6 +101,13 @@ for (const a of await artigos())
   /** 1 h com uma casa (12,5 por hora); 12 h e 24 h em inteiro (1.324). */
   const fmtJ = (n: number, j: string) => (j === '1' ? fmt(n) : Math.round(n).toLocaleString('pt-BR'));
   const int = (n: number) => n.toLocaleString('pt-BR');
+  /** Variação de a para b em %. Sem base (a = 0) não há porcentagem: null. */
+  const variacao = (a: number, b: number) => (a ? ((b - a) / a) * 100 : null);
+  /** +106%, −13%, +4,5% (uma casa abaixo de 10%), 0%. */
+  const fmtPct = (p: number) => {
+    const c = Math.abs(p) < 10 ? 1 : 0, r = Number(p.toFixed(c));
+    return r === 0 ? '0%' : `${r > 0 ? '+' : '−'}${fmt(Math.abs(r), c)}%`;
+  };
   const dataBR = (iso: string) => iso.split('-').reverse().join('/');
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   const meses = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
@@ -223,8 +230,9 @@ for (const a of await artigos())
     $('cmp-sub').textContent = `Média das contagens de ${JANELA[j].curto} nos locais contados nos dois anos. Troque a janela no seletor "Contagem" acima.`;
     $('lg-a').textContent = a;
     $('lg-b').textContent = b;
+    // Ordem pela variação percentual, o número que a linha mostra (pedido do Cristiano em 29/11/2026).
     const linhas = dados.locais.filter((l) => a in porAno(l, j) && b in porAno(l, j))
-      .sort((x, y) => (porAno(y, j)[b] - porAno(y, j)[a]) - (porAno(x, j)[b] - porAno(x, j)[a]));
+      .sort((x, y) => (variacao(porAno(y, j)[a], porAno(y, j)[b]) ?? Infinity) - (variacao(porAno(x, j)[a], porAno(x, j)[b]) ?? Infinity));
     const caixa = $('cmp-linhas');
     caixa.replaceChildren();
     if (!linhas.length || a === b) {
@@ -232,15 +240,25 @@ for (const a of await artigos())
       p.textContent = a === b ? 'Escolha dois anos diferentes.' : `Nenhum local tem contagem de ${JANELA[j].curto} nos dois anos.`;
       caixa.appendChild(p); return;
     }
-    const escala = Math.max(...linhas.flatMap((l) => [porAno(l, j)[a], porAno(l, j)[b]])) * 1.04;
+    // A área dos pontos tem margem dos dois lados (CSS .cmp-area) para caber o número ao lado de cada bolinha.
+    const escala = Math.max(...linhas.flatMap((l) => [porAno(l, j)[a], porAno(l, j)[b]])) || 1;
     const pct = (v: number) => (v / escala) * 100;
     for (const l of linhas) {
-      const va = porAno(l, j)[a], vb = porAno(l, j)[b], dl = vb - va;
+      const va = porAno(l, j)[a], vb = porAno(l, j)[b], p = variacao(va, vb);
+      // Número do ponto da esquerda vai à esquerda dele, o da direita à direita: nunca se sobrepõem.
+      const ladoA = va <= vb ? 'esq' : 'dir', ladoB = vb >= va ? 'dir' : 'esq';
+      const sentido = p === null || Math.round(p * 10) === 0 ? 'igual' : p > 0 ? 'sobe' : 'desce';
+      const textoPct = p === null ? 'sem base' : fmtPct(p);
       const row = document.createElement('div'); row.className = 'cmp-row';
-      row.innerHTML = `<span class="cmp-nome"><b>${esc(l.nome)}</b><span class="cmp-vals tabular">${fmtJ(va, j)} → ${fmtJ(vb, j)} (${dl >= 0 ? '+' : ''}${fmtJ(dl, j)})</span></span>
-        <div class="cmp-track" role="img" aria-label="${esc(l.nome)}: ${fmtJ(va, j)} em ${a} e ${fmtJ(vb, j)} em ${b}">
-          <div class="cmp-seg" style="left:${pct(Math.min(va, vb))}%;width:${Math.abs(pct(vb) - pct(va))}%"></div>
-          <div class="cmp-dot c-a" style="left:${pct(va)}%"></div><div class="cmp-dot c-b" style="left:${pct(vb)}%"></div>
+      row.innerHTML = `<span class="cmp-nome"><b>${esc(l.nome)}</b></span>
+        <div class="cmp-track" role="img" aria-label="${esc(l.nome)}: ${fmtJ(va, j)} em ${a} e ${fmtJ(vb, j)} em ${b}, ${textoPct}">
+          <div class="cmp-area">
+            <div class="cmp-seg" style="left:${pct(Math.min(va, vb))}%;width:${Math.abs(pct(vb) - pct(va))}%"></div>
+            <div class="cmp-dot c-a" style="left:${pct(va)}%"></div><div class="cmp-dot c-b" style="left:${pct(vb)}%"></div>
+            <span class="cmp-num n-a ${ladoA} tabular" style="left:${pct(va)}%">${fmtJ(va, j)}</span>
+            <span class="cmp-num n-b ${ladoB} tabular" style="left:${pct(vb)}%">${fmtJ(vb, j)}</span>
+            <span class="cmp-pct ${sentido} tabular" style="left:${pct((va + vb) / 2)}%">${textoPct}</span>
+          </div>
         </div>`;
       caixa.appendChild(row);
     }
@@ -407,10 +425,19 @@ for (const a of await artigos())
   .c-b, :global(.cmp-dot.c-b) { background: var(--y2024); }
   :global(.cmp-row) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding: 10px 0; border-top: 1px solid var(--line); }
   :global(.cmp-nome) { flex: 0 1 260px; min-width: 0; display: flex; flex-direction: column; font-size: 17px; }
-  :global(.cmp-vals) { font-size: 14px; color: var(--ink-2); }
-  :global(.cmp-track) { flex: 1 1 380px; min-width: 0; position: relative; height: 34px; }
+  :global(.cmp-track) { flex: 1 1 380px; min-width: 0; position: relative; height: 54px; }
+  :global(.cmp-area) { position: absolute; inset: 0 52px; }
   :global(.cmp-seg) { position: absolute; top: 16px; height: 2px; background: #8fa3a2; }
   :global(.cmp-dot) { position: absolute; top: 10px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; box-shadow: 0 0 0 2px #fff; }
+  :global(.cmp-num) { position: absolute; top: 7px; font-size: 15px; font-weight: 700; line-height: 20px; white-space: nowrap; }
+  :global(.cmp-num.esq) { transform: translateX(calc(-100% - 13px)); }
+  :global(.cmp-num.dir) { transform: translateX(13px); }
+  :global(.cmp-num.n-a) { color: var(--y2023-ink); }
+  :global(.cmp-num.n-b) { color: var(--y2024-ink); }
+  :global(.cmp-pct) { position: absolute; top: 30px; transform: translateX(-50%); font-size: 14px; font-weight: 700; line-height: 20px; white-space: nowrap; }
+  :global(.cmp-pct.sobe) { color: var(--up); }
+  :global(.cmp-pct.desce) { color: var(--down); }
+  :global(.cmp-pct.igual) { color: var(--ink-3); }
   :global(#cd-curvas .chart) { margin: 0; display: flex; flex-direction: column; gap: 10px; overflow-x: auto; }
   :global(#cd-curvas .chart svg) { width: 100%; min-width: 560px; height: auto; }
   :global(#cd-curvas .grid) { stroke: var(--line); stroke-width: 1; }
