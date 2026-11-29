@@ -1,7 +1,7 @@
 ---
 title: Ciclovia da Bimbarra
-summary: Luta para construção de ciclovia na rua Bimbarra como continuidade na
-  que foi feita da Nossa Senhora de Fátima
+summary: Luta para construção de ciclovia na rua Bimbarra como continuidade da
+  implementada na Nossa Senhora de Fátima
 order: 8
 items:
   - date: 13/07/2020
@@ -18,17 +18,17 @@ items:
       como ligação à Nossa Senhora de Fátima e não o trecho em que foi feita a
       ciclofaixa temporária.
     status: estudo
-    title: Evidências apontam que uma ciclovia na Bimbarra tem muito maior potencial
-      de uso
+    title: Evidências apontam que ciclovia na rua Bimbarra tem maior potencial de uso
     link: "
       https://observatoriodabicicleta.org.br/ciclistas-ignoram-ciclovia-belo-ho\
       rizonte/  https://youtu.be/EKrQLPvXCow?si=XNatZryZdPWScsv0"
   - date: Julho de 2022
     sortDate: 2022-07-15
     title: Construção de ciclofaixa na Bimbarra
-    text: A partir dos estudos publicados com dados do Strava Metro, a BHTRANS
-      construiu uma ciclofaixa na rua Bimbarra. Entretanto, a largura não foi na
-      dimensão adequada e o ideal era que fizessem uma ciclovia.
+    text: A partir dos estudos de Cristiano Scarpelli publicados com dados do Strava
+      Metro, a BHTRANS construiu a ciclofaixa da rua Bimbarra. Entretanto, a
+      largura não foi na dimensão adequada e o ideal era que fizessem uma
+      ciclovia.
     link: https://youtu.be/PsiFdj8pAEk
     status: parcial
 ---
