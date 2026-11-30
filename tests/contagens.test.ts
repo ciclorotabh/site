@@ -48,6 +48,13 @@ describe('montar', () => {
     expect(out.contagens).toHaveLength(4);
     expect(out.perfis[0].horas).toEqual(HORAS_2409);
   });
+  it('dia de contagem conta uma vez, mesmo gerando 4 janelas (bug relatado em 29/11/2026)', () => {
+    // Orla da Pampulha: 2 dias hora a hora apareciam como "8 contagens" (2 dias x 4 janelas).
+    const out = montar(tab(...diaInteiro('12/08/2024'), ...diaInteiro('13/08/2024'), linha('14/08/2024', '', '1 hora', 30)));
+    expect(out.contagens).toHaveLength(9);
+    expect(out.locais[0].dias).toBe(3);
+    expect(out.totalDias).toBe(3);
+  });
   it('divergência vira aviso e vale a soma das horas', () => {
     const d = '24/09/2026';
     const out = montar(tab(...diaInteiro(d), linha(d, '', '24 horas', 999)));

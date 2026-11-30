@@ -18,10 +18,14 @@ export class ErroDeDado extends Error {}
 
 export type Local = {
   id: string; nome: string; lat: number; lon: number;
-  contagens: number; anos: number[]; mediaHoraPorAno: Record<string, number>;
+  /** Dias de contagem no local (datas distintas). Um dia hora a hora gera até 4 janelas (1, 2, 12 e 24 h), mas é
+   *  um dia só: contar as janelas mostrava "8 contagens" para 2 dias (bug relatado pelo Cristiano em 29/11/2026). */
+  dias: number;
+  anos: number[]; mediaHoraPorAno: Record<string, number>;
   /** Média de ciclistas por janela de contagem (1, 2, 12, 24 h) e por ano. */
   mediaPorJanelaAno: Record<string, Record<string, number>>;
-  /** Número de contagens por janela e por ano (as mesmas chaves de mediaPorJanelaAno). */
+  /** Número de contagens por janela e por ano (as mesmas chaves de mediaPorJanelaAno). Dentro de uma janela, cada
+   *  contagem é um dia. */
   nPorJanelaAno: Record<string, Record<string, number>>;
   /** Média de todos os anos por janela, com o número de contagens. */
   mediaPorJanela: Record<string, { media: number; n: number }>;
@@ -32,7 +36,11 @@ export type Local = {
 export type Contagem = { data: string; periodo: number; local: string; ciclistas: number; tipo: string; fonte: string[]; derivada: boolean };
 export type Perfil = { local: string; data: string; horas: (number | null)[]; tipo: string; fonte: string[] };
 export type Dados = {
-  geradoEm: string; janelas: Record<string, [number, number]>; totalContagens: number;
+  geradoEm: string; janelas: Record<string, [number, number]>;
+  /** Linhas de `contagens`: uma por dia, local e janela. Não é o número para mostrar ao público. */
+  totalContagens: number;
+  /** Dias de contagem somados entre os locais (pares local e dia distintos). É o número que o site mostra. */
+  totalDias: number;
   primeiraData: string | null; ultimaData: string | null;
   locais: Local[]; contagens: Contagem[]; perfis: Perfil[]; avisos: string[];
 };
@@ -245,7 +253,7 @@ export function montar(historico: Tabela, horas?: Tabela, locaisTab?: Tabela, ag
     const ultimoAno = Object.keys(mediaHoraPorAno).sort().at(-1) ?? null;
     const max24 = cs.filter((x) => x.periodo === 24).reduce<Agregada | null>((m, x) => (!m || x.ciclistas > m.ciclistas ? x : m), null);
     saidaLocais.push({
-      ...loc, contagens: cs.length, anos, mediaHoraPorAno, mediaPorJanelaAno, nPorJanelaAno, mediaPorJanela, ultimoAno,
+      ...loc, dias: new Set(cs.map((x) => x.data)).size, anos, mediaHoraPorAno, mediaPorJanelaAno, nPorJanelaAno, mediaPorJanela, ultimoAno,
       mediaHora: ultimoAno ? mediaHoraPorAno[ultimoAno] : null,
       max24h: max24 ? { ciclistas: max24.ciclistas, data: max24.data } : null,
       periodos: [...new Set(cs.map((x) => x.periodo))].sort((a, b) => a - b),
@@ -258,6 +266,7 @@ export function montar(historico: Tabela, horas?: Tabela, locaisTab?: Tabela, ag
     geradoEm: agora.toISOString().replace(/\.\d{3}Z$/, '+00:00'),
     janelas: Object.fromEntries(Object.entries(JANELAS).map(([k, v]) => [k, v])),
     totalContagens: finais.length,
+    totalDias: saidaLocais.reduce((s, l) => s + l.dias, 0),
     primeiraData: finais[0]?.data ?? null,
     ultimaData: finais.at(-1)?.data ?? null,
     locais: saidaLocais,

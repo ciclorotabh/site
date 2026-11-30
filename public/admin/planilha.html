@@ -40,7 +40,7 @@
           if (/linha \d+/.test(j.erro || '')) html += '<p>Corrija a linha indicada na planilha e clique em "Conferir agora" de novo.</p>';
           if (/compartilhada por link|401|403/.test(j.erro || '')) html += '<p>Confira se a planilha está em Compartilhar &gt; Acesso geral &gt; "Qualquer pessoa com o link" &gt; Leitor.</p>';
         }
-        html += '<dl><dt>Contagens</dt><dd>' + esc(d.totalContagens) + '</dd><dt>Locais</dt><dd>' + esc((d.locais || []).length) + '</dd><dt>Dias hora a hora</dt><dd>' + esc((d.perfis || []).length) + '</dd><dt>Período</dt><dd>' + esc((d.primeiraData || '').split('-').reverse().join('/')) + ' a ' + esc((d.ultimaData || '').split('-').reverse().join('/')) + '</dd></dl>';
+        html += '<dl><dt>Contagens (local e dia)</dt><dd>' + esc(d.totalDias != null ? d.totalDias : d.totalContagens) + '</dd><dt>Locais</dt><dd>' + esc((d.locais || []).length) + '</dd><dt>Dias hora a hora</dt><dd>' + esc((d.perfis || []).length) + '</dd><dt>Período</dt><dd>' + esc((d.primeiraData || '').split('-').reverse().join('/')) + ' a ' + esc((d.ultimaData || '').split('-').reverse().join('/')) + '</dd></dl>';
         var av = d.avisos || [];
         if (av.length) { html += '<h2>Avisos (' + av.length + ')</h2><p>O site funciona, mas vale conferir:</p>' + av.map(function (a) { return '<p class="aviso">' + esc(a) + '</p>'; }).join(''); }
         r.innerHTML = html;

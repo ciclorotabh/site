@@ -45,7 +45,7 @@ const pct = (v: number) => ((v / escala) * 100).toFixed(1);
         <a class="btn btn-accent" href="/ciclodados/">Ver os dados</a>
         <a class="btn btn-outline" href="/conquistas/">Ver as lutas</a>
       </div>
-      <p class="muted tabular">{numeroBR(dados.totalContagens)} contagens · {dados.locais.length} locais · desde {meses[ano0.getUTCMonth()]} de {ano0.getUTCFullYear()}</p>
+      <p class="muted tabular">{numeroBR(dados.totalDias)} contagens · {dados.locais.length} locais · desde {meses[ano0.getUTCMonth()]} de {ano0.getUTCFullYear()}</p>
     </div>
     {maior && (
       <aside class="hero-card">

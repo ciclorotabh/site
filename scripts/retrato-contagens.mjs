@@ -6,4 +6,4 @@ import { SITE } from '../src/lib/site.ts';
 
 const dados = await lerPlanilha(SITE.planilha);
 writeFileSync(new URL('../src/data/contagens.json', import.meta.url), JSON.stringify(dados, null, 1) + '\n');
-console.log(`retrato: ${dados.totalContagens} contagens, ${dados.locais.length} locais, ${dados.avisos.length} avisos`);
+console.log(`retrato: ${dados.totalDias} contagens (local e dia), ${dados.totalContagens} linhas por janela, ${dados.locais.length} locais, ${dados.avisos.length} avisos`);

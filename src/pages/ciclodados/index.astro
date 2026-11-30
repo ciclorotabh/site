@@ -13,11 +13,11 @@ const artigosPorNome: Record<string, { titulo: string; url: string }[]> = {};
 for (const a of await artigos())
   for (const nome of a.data.locais) (artigosPorNome[nome] ??= []).push({ titulo: a.data.title, url: `/artigo/${a.id}/` });
 ---
-<Base title="CicloDados" description={`Mapa das contagens de ciclistas em Belo Horizonte: ${dados.totalContagens} contagens em ${dados.locais.length} locais.`}>
+<Base title="CicloDados" description={`Mapa das contagens de ciclistas em Belo Horizonte: ${dados.totalDias} contagens em ${dados.locais.length} locais.`}>
   <section class="wrap head">
     <p class="eyebrow">CicloDados</p>
     <h1>Quantos ciclistas passam em cada ponto de BH</h1>
-    <p class="lede" id="cd-lede">{numeroBR(dados.totalContagens)} contagens em {dados.locais.length} locais, de {mesAno(dados.primeiraData)} a {mesAno(dados.ultimaData)}. Contagens presenciais e por vídeo de 1 h a 24 h. Toque num ponto para ver os números.</p>
+    <p class="lede" id="cd-lede">{numeroBR(dados.totalDias)} contagens em {dados.locais.length} locais, de {mesAno(dados.primeiraData)} a {mesAno(dados.ultimaData)}. Contagens presenciais e por vídeo de 1 h a 24 h. Toque num ponto para ver os números.</p>
     <p class="status muted" id="cd-status" role="status">Dados da planilha no momento da última publicação do site.</p>
   </section>
 
@@ -155,13 +155,14 @@ for (const a of await artigos())
     const ul = $('p-lista');
     ul.replaceChildren();
     const item = (t: string) => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); };
-    item(`${l.contagens} contagens, a última em ${dataBR(l.ultimaContagem)}`);
+    // Dias, não linhas: um dia hora a hora gera 4 janelas (bug relatado pelo Cristiano em 29/11/2026).
+    item(`${l.dias} ${l.dias === 1 ? 'dia de contagem, o último' : 'dias de contagem, o último'} em ${dataBR(l.ultimaContagem)}`);
     // Média do último ano com contagem em cada janela, ou do ano escolhido no filtro (pedido do Cristiano, 26/11).
     const mediaAno = (jj: string, rotulo: string) => {
       const v = valor(l, selAno.value, jj);
       if (!v) return;
       const n = l.nPorJanelaAno?.[jj]?.[v[1]];
-      item(`Média de ${rotulo} em ${v[1]}: ${fmtJ(v[0], jj)}${n ? ` (${n} ${n === 1 ? 'contagem' : 'contagens'})` : ''}`);
+      item(`Média de ${rotulo} em ${v[1]}: ${fmtJ(v[0], jj)}${n ? ` (${n} ${n === 1 ? 'dia' : 'dias'})` : ''}`);
     };
     mediaAno('12', '12 h (7h às 19h)');
     mediaAno('24', '24 h');
@@ -360,7 +361,7 @@ for (const a of await artigos())
   }
 
   function desenhaTudo() {
-    $('cd-lede').textContent = `${int(dados.totalContagens)} contagens em ${dados.locais.length} locais, de ${mesAno(dados.primeiraData)} a ${mesAno(dados.ultimaData)}. Contagens presenciais e por vídeo de 1 h a 24 h. Toque num ponto para ver os números.`;
+    $('cd-lede').textContent = `${int(dados.totalDias)} contagens em ${dados.locais.length} locais, de ${mesAno(dados.primeiraData)} a ${mesAno(dados.ultimaData)}. Contagens presenciais e por vídeo de 1 h a 24 h. Toque num ponto para ver os números.`;
     preencheAnos();
     compara();
     curvas();
@@ -380,7 +381,8 @@ for (const a of await artigos())
       const r = await fetch('/api/contagens');
       if (!r.ok) throw new Error(String(r.status));
       const j = (await r.json()) as { fonte: 'planilha' | 'reserva'; lidoEm: string; dados: Dados };
-      if (j.fonte === 'planilha') {
+      // Resposta em cache de antes de 30/11/2026 não tem totalDias: fica com os dados do build até o cache vencer.
+      if (j.fonte === 'planilha' && typeof j.dados?.totalDias === 'number') {
         dados = j.dados;
         desenhaTudo();
         const h = new Date(j.lidoEm);
