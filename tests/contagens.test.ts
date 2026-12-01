@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { coord, data, hora, tipo, lerCsv, montar, lerPlanilha, ErroDeDado, type Tabela } from '../functions/_lib/contagens';
+import { coord, data, hora, tipo, lerCsv, montar, lerPlanilha, csvCompleto, csvJanelas, ErroDeDado, type Tabela } from '../functions/_lib/contagens';
 
 const CAB = ['Data', 'Horário', 'Período', 'Latitude', 'Longitude', 'Ciclistas', 'Fonte', 'Local', 'Tipo'];
 const LAT = `19°55'15.9"S`, LON = `43°57'08.6"W`;
@@ -145,5 +145,36 @@ describe('lerPlanilha', () => {
   it('resposta 200 que não é CSV também é erro', async () => {
     const f = vi.fn(async () => new Response('<html></html>', { status: 200, headers: { 'Content-Type': 'text/html' } }));
     await expect(lerPlanilha({ id: 'abc', abas: { historico: 0 } }, f as unknown as typeof fetch)).rejects.toThrow(/compartilhada por link/);
+  });
+});
+
+describe('exportação CSV', () => {
+  it('csvCompleto preserva as 24 horas do dia, a hora 18 de 1 h e as linhas históricas sem duplicar janelas', () => {
+    const out = montar(tab(
+      ...diaInteiro('24/09/2026'),
+      linha('27/04/2023', '18', '1 hora', 14, 'Av. Augusto de Lima 1075', 'Presencial'),
+      linha('17/08/2023', '', '12 horas', 32, 'Rua Sergipe 837', 'Video'),
+    ));
+    const linhas = lerCsv(csvCompleto(out));
+    expect(linhas[0]).toEqual(['data', 'horario', 'periodo_horas', 'ciclistas', 'local', 'latitude', 'longitude', 'tipo', 'fonte']);
+    // 1 linha presencial (27/04/2023) + 1 linha histórica 12h (17/08/2023) + 24 linhas hora a hora (24/09/2026) = 26 registros
+    expect(linhas).toHaveLength(1 + 26);
+    expect(linhas[1].slice(0, 5)).toEqual(['2023-04-27', '18', '1', '14', 'Av. Augusto de Lima 1075']);
+    expect(linhas[2].slice(0, 5)).toEqual(['2023-08-17', '', '12', '32', 'Rua Sergipe 837']);
+    expect(linhas[3].slice(0, 5)).toEqual(['2026-09-24', '0', '1', '6', 'Ciclovia Augusto de Lima']);
+    expect(linhas[26].slice(0, 5)).toEqual(['2026-09-24', '23', '1', '8', 'Ciclovia Augusto de Lima']);
+  });
+
+  it('csvJanelas mantém o resumo por janelas (1, 2, 12 e 24 h)', () => {
+    const out = montar(tab(...diaInteiro('24/09/2026')));
+    const linhas = lerCsv(csvJanelas(out));
+    expect(linhas[0]).toEqual(['data', 'periodo_horas', 'ciclistas', 'local', 'latitude', 'longitude', 'tipo', 'fonte', 'derivada_hora_a_hora']);
+    expect(linhas).toHaveLength(5);
+    expect(linhas.slice(1).map((r) => [r[1], r[2], r[8]])).toEqual([
+      ['1', '49', 'sim'],
+      ['2', '81', 'sim'],
+      ['12', '265', 'sim'],
+      ['24', '380', 'sim'],
+    ]);
   });
 });

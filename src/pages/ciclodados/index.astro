@@ -71,16 +71,22 @@ for (const a of await artigos())
 
   <section class="wrap block" id="dados-abertos">
     <div class="block-head">
-      <h2>Contagens mais recentes</h2>
-      <a class="btn btn-outline" href="/ciclodados/contagens.csv" download>Baixar todas (CSV)</a>
+      <div>
+        <h2>Contagens mais recentes</h2>
+        <p class="muted">Um dia por linha. Os arquivos CSV são atualizados direto da planilha.</p>
+      </div>
+      <div class="csv-actions">
+        <a class="btn btn-outline" href="/ciclodados/contagens.csv" download="ciclorotabh-contagens.csv">Baixar dados completos (CSV)</a>
+        <a class="csv-alt" href="/ciclodados/contagens-janelas.csv" download="ciclorotabh-contagens-janelas.csv">Resumo por janelas (1 h, 12 h, 24 h)</a>
+      </div>
     </div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th scope="col">Data</th><th scope="col">Período</th><th scope="col" class="num">Ciclistas</th><th scope="col">Local</th><th scope="col">Tipo</th><th scope="col">Fonte</th></tr></thead>
+        <thead><tr><th scope="col">Data</th><th scope="col">Local</th><th scope="col" class="num">1 h</th><th scope="col" class="num">12 h</th><th scope="col" class="num">24 h</th><th scope="col">Tipo</th><th scope="col">Fonte</th></tr></thead>
         <tbody id="cd-tabela"></tbody>
       </table>
     </div>
-    <p class="muted small">Dados abertos: use à vontade citando o CicloRota BH. O CSV completo é gerado a cada publicação do site.</p>
+    <p class="muted small">Dados abertos: use à vontade citando o nome de quem realizou a contagem.</p>
   </section>
 
   <script type="application/json" id="cd-dados" set:html={JSON.stringify({ dados, artigosPorNome })} />
@@ -342,12 +348,29 @@ for (const a of await artigos())
   }
 
   // ---------- tabela ----------
+  // Uma linha por dia de contagem (local + data): antes mostrava 4 linhas repetidas por dia (1, 2, 12 e 24 h).
   function tabela() {
     const nome = Object.fromEntries(dados.locais.map((l) => [l.id, l.nome]));
-    const recentes = [...dados.contagens].sort((a, b) => b.data.localeCompare(a.data)).slice(0, 20);
-    $('cd-tabela').innerHTML = recentes.map((r) =>
-      `<tr><td class="tabular">${dataBR(r.data)}</td><td>${r.periodo} ${r.periodo === 1 ? 'hora' : 'horas'}</td><td class="num tabular">${int(r.ciclistas)}</td><td>${esc(nome[r.local] ?? '')}</td><td>${esc(r.tipo)}</td><td class="muted">${esc(r.fonte.join(', '))}</td></tr>`,
-    ).join('');
+    const comHora = new Set(dados.perfis.map((p) => `${p.data}|${p.local}`));
+    type Dia = { data: string; local: string; nomeLocal: string; janelas: Record<number, number>; tipo: string; fonte: string[]; horaAHora: boolean };
+    const porDia = new Map<string, Dia>();
+    for (const r of dados.contagens) {
+      const k = `${r.data}|${r.local}`;
+      let d = porDia.get(k);
+      if (!d) {
+        d = { data: r.data, local: r.local, nomeLocal: nome[r.local] ?? '', janelas: {}, tipo: r.tipo, fonte: r.fonte, horaAHora: comHora.has(k) };
+        porDia.set(k, d);
+      }
+      d.janelas[r.periodo] = r.ciclistas;
+    }
+    const recentes = [...porDia.values()]
+      .sort((a, b) => b.data.localeCompare(a.data) || a.nomeLocal.localeCompare(b.nomeLocal, 'pt-BR'))
+      .slice(0, 20);
+    const cel = (v: number | undefined) => (v !== undefined ? int(v) : '—');
+    $('cd-tabela').innerHTML = recentes.map((d) => {
+      const tipoTxt = d.horaAHora ? `${d.tipo} · hora a hora` : d.tipo;
+      return `<tr><td class="c-data tabular">${dataBR(d.data)}</td><td class="c-local">${esc(d.nomeLocal)}</td><td class="c-num num tabular" data-label="1 h">${cel(d.janelas[1])}</td><td class="c-num num tabular" data-label="12 h">${cel(d.janelas[12])}</td><td class="c-num num tabular" data-label="24 h">${cel(d.janelas[24])}</td><td class="c-tipo">${esc(tipoTxt)}</td><td class="c-fonte muted">${esc(d.fonte.join(', '))}</td></tr>`;
+    }).join('');
   }
 
   function preencheAnos() {
@@ -449,9 +472,54 @@ for (const a of await artigos())
   :global(#cd-curvas .lg-item input) { width: 20px; height: 20px; accent-color: var(--accent); }
   :global(#cd-curvas .lg-cor) { width: 18px; height: 4px; border-radius: 2px; flex: 0 0 18px; }
   :global(#cd-curvas .eyebrow) { text-transform: uppercase; letter-spacing: 0.1em; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .csv-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .csv-alt { font-size: 15px; font-weight: 500; }
   .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
-  table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 16px; }
-  th { background: var(--ink); color: #fff; text-align: left; padding: 12px 14px; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th { background: var(--ink); color: #fff; text-align: left; padding: 12px 14px; font-weight: 600; white-space: nowrap; }
   :global(#cd-tabela td) { padding: 11px 14px; border-top: 1px solid var(--line); }
-  :global(#cd-tabela .num), .num { text-align: right; }
+  :global(#cd-tabela .num), .num { text-align: right; white-space: nowrap; }
+  :global(#cd-tabela .c-data) { white-space: nowrap; }
+  @media (max-width: 720px) {
+    .csv-actions { align-items: flex-start; }
+    .table-wrap { overflow-x: visible; border: 0; border-radius: 0; }
+    thead { display: none; }
+    tbody { display: flex; flex-direction: column; gap: 12px; }
+    :global(#cd-tabela tr) {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px 10px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+    }
+    :global(#cd-tabela td) { display: block; padding: 0; border: 0; }
+    :global(#cd-tabela .c-data) { grid-column: 1 / -1; font-size: 14px; color: var(--ink-3); }
+    :global(#cd-tabela .c-local) { grid-column: 1 / -1; font-weight: 600; font-size: 17px; line-height: 1.25; }
+    :global(#cd-tabela .c-num) {
+      text-align: left;
+      background: var(--band);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-weight: 600;
+    }
+    :global(#cd-tabela .c-num::before) {
+      content: attr(data-label);
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-3);
+    }
+    :global(#cd-tabela .c-tipo), :global(#cd-tabela .c-fonte) {
+      grid-column: 1 / -1;
+      font-size: 14px;
+      color: var(--ink-3);
+    }
+    :global(#cd-tabela .c-fonte::before) {
+      content: 'Contagem: ';
+      color: var(--ink-2);
+      font-weight: 500;
+    }
+  }
 </style>

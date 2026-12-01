@@ -307,3 +307,64 @@ export async function lerPlanilha(p: Planilha, buscar: typeof fetch = fetch): Pr
   ]);
   return montar(hist, horas, locais);
 }
+
+// ---------- exportação CSV (dados abertos) ----------
+
+const escCsv = (v: string | number | boolean) => {
+  const s = String(v);
+  return /[",\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+
+/**
+ * CSV completo: preserva o hora a hora de cada dia (uma linha por hora, coluna `horario` de 0 a 23) e inclui
+ * as contagens históricas sem hora a hora (como os dias antigos registrados só por janela).
+ */
+export function csvCompleto(dados: Dados): string {
+  const locais = Object.fromEntries(dados.locais.map((l) => [l.id, l]));
+  const comPerfil = new Set(dados.perfis.map((p) => `${p.local}|${p.data}`));
+  type Linha = { data: string; horario: number | null; periodo: number; ciclistas: number; local: string; lat: number; lon: number; tipo: string; fonte: string };
+  const registros: Linha[] = [];
+
+  for (const p of dados.perfis) {
+    const l = locais[p.local];
+    if (!l) continue;
+    const fonte = p.fonte.join('; ');
+    p.horas.forEach((c, h) => {
+      if (c === null) return;
+      registros.push({ data: p.data, horario: h, periodo: 1, ciclistas: c, local: l.nome, lat: l.lat, lon: l.lon, tipo: p.tipo, fonte });
+    });
+  }
+  for (const c of dados.contagens) {
+    if (c.derivada && comPerfil.has(`${c.local}|${c.data}`)) continue;
+    const l = locais[c.local];
+    if (!l) continue;
+    const horario = c.derivada && c.periodo === 1 ? JANELAS[1][0] : null;
+    registros.push({ data: c.data, horario, periodo: c.periodo, ciclistas: c.ciclistas, local: l.nome, lat: l.lat, lon: l.lon, tipo: c.tipo, fonte: c.fonte.join('; ') });
+  }
+
+  const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+  registros.sort((a, b) =>
+    cmp(a.data, b.data)
+    || cmp(a.local, b.local)
+    || (a.horario ?? 99) - (b.horario ?? 99)
+    || a.periodo - b.periodo,
+  );
+
+  const linhas = [['data', 'horario', 'periodo_horas', 'ciclistas', 'local', 'latitude', 'longitude', 'tipo', 'fonte'].join(',')];
+  for (const r of registros) {
+    linhas.push([r.data, r.horario ?? '', r.periodo, r.ciclistas, r.local, r.lat, r.lon, r.tipo, r.fonte].map(escCsv).join(','));
+  }
+  return '\uFEFF' + linhas.join('\n') + '\n';
+}
+
+/** CSV resumido por janelas (1, 2, 12 e 24 h), incluindo as janelas derivadas da contagem hora a hora. */
+export function csvJanelas(dados: Dados): string {
+  const locais = Object.fromEntries(dados.locais.map((l) => [l.id, l]));
+  const linhas = [['data', 'periodo_horas', 'ciclistas', 'local', 'latitude', 'longitude', 'tipo', 'fonte', 'derivada_hora_a_hora'].join(',')];
+  for (const c of dados.contagens) {
+    const l = locais[c.local];
+    if (!l) continue;
+    linhas.push([c.data, c.periodo, c.ciclistas, l.nome, l.lat, l.lon, c.tipo, c.fonte.join('; '), c.derivada ? 'sim' : 'não'].map(escCsv).join(','));
+  }
+  return '\uFEFF' + linhas.join('\n') + '\n';
+}

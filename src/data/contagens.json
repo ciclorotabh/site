@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-11-30T09:43:05+00:00",
+ "geradoEm": "2026-12-01T01:34:45+00:00",
  "janelas": {
   "1": [
    18,
@@ -18,8 +18,8 @@
    24
   ]
  },
- "totalContagens": 317,
- "totalDias": 152,
+ "totalContagens": 321,
+ "totalDias": 153,
  "primeiraData": "2023-04-27",
  "ultimaData": "2026-09-29",
  "locais": [
@@ -1639,64 +1639,64 @@
    "nome": "Via 710 - Rua Conceião do Pará 930",
    "lat": -19.8875,
    "lon": -43.911861,
-   "dias": 3,
+   "dias": 4,
    "anos": [
     2023
    ],
    "mediaHoraPorAno": {
-    "2023": 20.7
+    "2023": 692
    },
    "mediaPorJanelaAno": {
     "1": {
-     "2023": 20.7
+     "2023": 692
     },
     "2": {
-     "2023": 41.7
+     "2023": 1347
     },
     "12": {
-     "2023": 106.7
+     "2023": 5739.5
     },
     "24": {
-     "2023": 174.3
+     "2023": 10555.8
     }
    },
    "nPorJanelaAno": {
     "1": {
-     "2023": 3
+     "2023": 4
     },
     "2": {
-     "2023": 3
+     "2023": 4
     },
     "12": {
-     "2023": 3
+     "2023": 4
     },
     "24": {
-     "2023": 3
+     "2023": 4
     }
    },
    "mediaPorJanela": {
     "1": {
-     "media": 20.7,
-     "n": 3
+     "media": 692,
+     "n": 4
     },
     "2": {
-     "media": 41.7,
-     "n": 3
+     "media": 1347,
+     "n": 4
     },
     "12": {
-     "media": 106.7,
-     "n": 3
+     "media": 5739.5,
+     "n": 4
     },
     "24": {
-     "media": 174.3,
-     "n": 3
+     "media": 10555.8,
+     "n": 4
     }
    },
    "ultimoAno": "2023",
-   "mediaHora": 20.7,
+   "mediaHora": 692,
    "max24h": {
-    "ciclistas": 194,
-    "data": "2023-09-20"
+    "ciclistas": 41700,
+    "data": "2023-09-13"
    },
    "periodos": [
     1,
@@ -2492,6 +2492,50 @@
     "Cristiano Scarpelli"
    ],
    "derivada": false
+  },
+  {
+   "data": "2023-09-13",
+   "periodo": 1,
+   "local": "via-710-rua-conceiao-do-para-930",
+   "ciclistas": 2706,
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ],
+   "derivada": true
+  },
+  {
+   "data": "2023-09-13",
+   "periodo": 2,
+   "local": "via-710-rua-conceiao-do-para-930",
+   "ciclistas": 5263,
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ],
+   "derivada": true
+  },
+  {
+   "data": "2023-09-13",
+   "periodo": 12,
+   "local": "via-710-rua-conceiao-do-para-930",
+   "ciclistas": 22638,
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ],
+   "derivada": true
+  },
+  {
+   "data": "2023-09-13",
+   "periodo": 24,
+   "local": "via-710-rua-conceiao-do-para-930",
+   "ciclistas": 41700,
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ],
+   "derivada": true
   },
   {
    "data": "2023-09-14",
@@ -5246,6 +5290,40 @@
     3,
     3,
     0
+   ],
+   "tipo": "Vídeo",
+   "fonte": [
+    "Cristiano Scarpelli"
+   ]
+  },
+  {
+   "local": "via-710-rua-conceiao-do-para-930",
+   "data": "2023-09-13",
+   "horas": [
+    24,
+    173,
+    322,
+    471,
+    620,
+    769,
+    918,
+    1067,
+    1216,
+    1365,
+    1514,
+    1663,
+    1812,
+    1961,
+    2110,
+    2259,
+    2408,
+    2557,
+    2706,
+    2855,
+    3004,
+    3153,
+    3302,
+    3451
    ],
    "tipo": "Vídeo",
    "fonte": [
