@@ -4,12 +4,13 @@ import {
   parseTituloMidia,
   mdastNormalizarImagensLocais,
   hastFigurasMidia,
+  hastLinksExternos,
 } from '../src/lib/markdown-midia.mjs';
 
 async function renderMd(markdown: string) {
   const processor = await createSatteriMarkdownProcessor({
     mdastPlugins: [mdastNormalizarImagensLocais()],
-    hastPlugins: [hastFigurasMidia()],
+    hastPlugins: [hastFigurasMidia(), hastLinksExternos()],
   });
   return processor.render(markdown);
 }
@@ -67,5 +68,15 @@ describe('plugins Sätteri de mídia', () => {
     const res = await renderMd('Veja o ícone ![selo](./selo.png) no texto.');
     expect(res.code).toContain('<p>Veja o ícone');
     expect(res.code).not.toContain('<figure');
+  });
+
+  it('abre links externos em nova aba e mantém internos/âncoras na mesma aba', async () => {
+    const res = await renderMd(
+      'Veja [IPEA](https://repositorio.ipea.gov.br/x), [outro artigo](/artigo/teste/), [home](https://ciclorotabh.com/ciclodados/) e [nota](#_ftn1).',
+    );
+    expect(res.code).toContain('<a href="https://repositorio.ipea.gov.br/x" target="_blank" rel="noopener noreferrer">IPEA</a>');
+    expect(res.code).toContain('<a href="/artigo/teste/">outro artigo</a>');
+    expect(res.code).toContain('<a href="https://ciclorotabh.com/ciclodados/">home</a>');
+    expect(res.code).toContain('<a href="#_ftn1">nota</a>');
   });
 });

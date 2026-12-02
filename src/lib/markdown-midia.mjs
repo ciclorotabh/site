@@ -142,3 +142,43 @@ export function hastFigurasMidia() {
     },
   };
 }
+
+function ehLinkExterno(href) {
+  if (typeof href !== 'string' || !/^https?:\/\//i.test(href)) return false;
+  try {
+    const host = new URL(href).hostname.toLowerCase();
+    return host !== 'ciclorotabh.com' && host !== 'www.ciclorotabh.com';
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Abre links externos (fora de ciclorotabh.com) em nova aba com `rel="noopener noreferrer"`.
+ * Links internos (`/artigo/...`), âncoras (`#_ftn1`) e do próprio domínio permanecem na mesma aba.
+ */
+export function hastLinksExternos() {
+  return {
+    name: 'links-externos',
+    element: {
+      filter: ['a'],
+      visit(node, ctx) {
+        const href = node.properties?.href;
+        if (!ehLinkExterno(href)) return;
+        ctx.setProperty(node, 'target', '_blank');
+        const atual = node.properties?.rel;
+        const tokens = new Set(
+          Array.isArray(atual)
+            ? atual.flatMap((v) => String(v).split(/\s+/))
+            : typeof atual === 'string'
+              ? atual.split(/\s+/)
+              : [],
+        );
+        tokens.delete('');
+        tokens.add('noopener');
+        tokens.add('noreferrer');
+        ctx.setProperty(node, 'rel', Array.from(tokens).join(' '));
+      },
+    },
+  };
+}

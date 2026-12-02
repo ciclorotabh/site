@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { satteri } from '@astrojs/markdown-satteri';
-import { hastFigurasMidia, mdastNormalizarImagensLocais } from './src/lib/markdown-midia.mjs';
+import { hastFigurasMidia, hastLinksExternos, mdastNormalizarImagensLocais } from './src/lib/markdown-midia.mjs';
 
 // Site estático. Os endereços terminam em "/" como no WordPress antigo (/artigo/<slug>/).
 export default defineConfig({
@@ -12,7 +12,7 @@ export default defineConfig({
   markdown: {
     processor: satteri({
       mdastPlugins: [mdastNormalizarImagensLocais()],
-      hastPlugins: [hastFigurasMidia()],
+      hastPlugins: [hastFigurasMidia(), hastLinksExternos()],
     }),
   },
   integrations: [
