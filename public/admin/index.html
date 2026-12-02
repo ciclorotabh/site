@@ -25,6 +25,229 @@
       },
     });
     CMS.registerPreviewStyle('/admin/previa.css');
+
+    (function registrarBlocosDoEditor() {
+      const RE_DIRETIVA = /^\[(centro|esquerda|direita)(?:,(total|g|m|p))?\]\s*/i;
+
+      function escHtml(valor) {
+        return String(valor || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function escAlt(valor) {
+        return String(valor || '').replace(/[\r\n]+/g, ' ').replace(/\]/g, '\\]').trim();
+      }
+
+      function escTitle(valor) {
+        return String(valor || '').replace(/[\r\n]+/g, ' ').replace(/\\/g, '\\\\').replace(/"/g, '\\"').trim();
+      }
+
+      function unescTitle(valor) {
+        return String(valor || '').replace(/\\"/g, '"').replace(/\\\\/g, '\\');
+      }
+
+      function encodeSrc(valor) {
+        return String(valor || '').trim().replace(/ /g, '%20');
+      }
+
+      function decodeSrc(valor) {
+        const s = String(valor || '').trim();
+        try { return decodeURI(s); } catch { return s; }
+      }
+
+      function resolverMidia(src, getAsset) {
+        if (!src) return '';
+        if (typeof getAsset === 'function') {
+          const asset = getAsset(decodeSrc(src));
+          if (asset) return String(asset);
+        }
+        return src;
+      }
+
+      function parseTitulo(raw) {
+        const texto = unescTitle(raw).trim();
+        if (!texto) return { align: 'centro', size: 'total', caption: '' };
+        const m = texto.match(RE_DIRETIVA);
+        if (!m) return { align: 'centro', size: 'total', caption: texto };
+        return {
+          align: (m[1] || 'centro').toLowerCase(),
+          size: (m[2] || 'total').toLowerCase(),
+          caption: texto.slice(m[0].length).trim(),
+        };
+      }
+
+      function montarMarkdownImagem(src, alt, titulo) {
+        const url = encodeSrc(src);
+        const a = escAlt(alt);
+        const t = escTitle(titulo);
+        return t ? `![${a}](${url} "${t}")` : `![${a}](${url})`;
+      }
+
+      function extrairYoutubeId(entrada) {
+        const s = String(entrada || '').trim();
+        if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+        const m = s.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?.*v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+        return m ? m[1] : '';
+      }
+
+      // 1) Imagem com legenda visível, alinhamento e tamanho (substitui o bloco padrão em inglês)
+      CMS.registerEditorComponent({
+        id: 'figura',
+        label: 'Imagem',
+        fields: [
+          { name: 'image', label: 'Imagem', widget: 'image' },
+          {
+            name: 'caption',
+            label: 'Legenda (aparece embaixo da imagem)',
+            widget: 'string',
+            required: false,
+          },
+          {
+            name: 'align',
+            label: 'Alinhamento',
+            widget: 'select',
+            default: 'centro',
+            options: [
+              { label: 'Centralizada', value: 'centro' },
+              { label: 'Esquerda', value: 'esquerda' },
+              { label: 'Direita', value: 'direita' },
+            ],
+          },
+          {
+            name: 'size',
+            label: 'Tamanho',
+            widget: 'select',
+            default: 'total',
+            options: [
+              { label: 'Largura total (100%)', value: 'total' },
+              { label: 'Grande (80%)', value: 'g' },
+              { label: 'Médio (60%)', value: 'm' },
+              { label: 'Pequeno (40%)', value: 'p' },
+            ],
+          },
+          {
+            name: 'alt',
+            label: 'Descrição para acessibilidade (opcional — leitores de tela e Google)',
+            widget: 'string',
+            required: false,
+          },
+        ],
+        pattern: /^!\[((?:\\.|[^\]\\\n])*)\]\(([^)\s]+)(?:\s+"((?:\\.|[^"\\\n])*)")?\)$/m,
+        fromBlock(match) {
+          const parsed = parseTitulo(match[3]);
+          return {
+            alt: (match[1] || '').replace(/\\\]/g, ']'),
+            image: decodeSrc(match[2] || ''),
+            caption: parsed.caption,
+            align: parsed.align,
+            size: parsed.size,
+          };
+        },
+        toBlock(data) {
+          const align = data.align || 'centro';
+          const size = data.size || 'total';
+          const caption = String(data.caption || '').trim();
+          const precisaDiretiva = align !== 'centro' || size !== 'total';
+          const titulo = precisaDiretiva
+            ? (caption ? `[${align},${size}] ${caption}` : `[${align},${size}]`)
+            : caption;
+          return montarMarkdownImagem(data.image, data.alt, titulo);
+        },
+        toPreview(data, getAsset) {
+          const align = data.align || 'centro';
+          const size = data.size || 'total';
+          const src = resolverMidia(data.image, getAsset);
+          if (!src) return '<p class="previa-aviso">Escolha uma imagem.</p>';
+          const caption = data.caption ? `<figcaption>${escHtml(data.caption)}</figcaption>` : '';
+          return `<figure class="midia midia-${escHtml(align)} midia-${escHtml(size)}"><img src="${escHtml(src)}" alt="${escHtml(data.alt)}" />${caption}</figure>`;
+        },
+      });
+
+      // 2) Duas imagens lado a lado (ex.: antes e depois, comparativo de gráficos)
+      CMS.registerEditorComponent({
+        id: 'par-imagens',
+        label: 'Duas imagens lado a lado',
+        fields: [
+          { name: 'image1', label: 'Imagem da esquerda', widget: 'image' },
+          { name: 'caption1', label: 'Legenda da esquerda', widget: 'string', required: false },
+          { name: 'alt1', label: 'Descrição para acessibilidade (esquerda)', widget: 'string', required: false },
+          { name: 'image2', label: 'Imagem da direita', widget: 'image' },
+          { name: 'caption2', label: 'Legenda da direita', widget: 'string', required: false },
+          { name: 'alt2', label: 'Descrição para acessibilidade (direita)', widget: 'string', required: false },
+        ],
+        pattern: /^!\[((?:\\.|[^\]\\\n])*)\]\(([^)\s]+)(?:\s+"((?:\\.|[^"\\\n])*)")?\)\s+!\[((?:\\.|[^\]\\\n])*)\]\(([^)\s]+)(?:\s+"((?:\\.|[^"\\\n])*)")?\)$/m,
+        fromBlock(match) {
+          return {
+            alt1: (match[1] || '').replace(/\\\]/g, ']'),
+            image1: decodeSrc(match[2] || ''),
+            caption1: unescTitle(match[3] || ''),
+            alt2: (match[4] || '').replace(/\\\]/g, ']'),
+            image2: decodeSrc(match[5] || ''),
+            caption2: unescTitle(match[6] || ''),
+          };
+        },
+        toBlock(data) {
+          const esquerda = montarMarkdownImagem(data.image1, data.alt1, data.caption1);
+          const direita = montarMarkdownImagem(data.image2, data.alt2, data.caption2);
+          return `${esquerda} ${direita}`;
+        },
+        toPreview(data, getAsset) {
+          const src1 = resolverMidia(data.image1, getAsset);
+          const src2 = resolverMidia(data.image2, getAsset);
+          const fig = (src, alt, cap) => {
+            if (!src) return '<figure class="midia"><p class="previa-aviso">Escolha uma imagem.</p></figure>';
+            const c = cap ? `<figcaption>${escHtml(cap)}</figcaption>` : '';
+            return `<figure class="midia"><img src="${escHtml(src)}" alt="${escHtml(alt)}" />${c}</figure>`;
+          };
+          return `<div class="midia-par">${fig(src1, data.alt1, data.caption1)}${fig(src2, data.alt2, data.caption2)}</div>`;
+        },
+      });
+
+      // 3) Vídeo do YouTube
+      CMS.registerEditorComponent({
+        id: 'youtube',
+        label: 'Vídeo do YouTube',
+        fields: [
+          {
+            name: 'url',
+            label: 'Link do YouTube (ex.: https://youtu.be/...)',
+            widget: 'string',
+          },
+          {
+            name: 'title',
+            label: 'Título do vídeo (acessibilidade)',
+            widget: 'string',
+            default: 'Vídeo no YouTube',
+            required: false,
+          },
+        ],
+        pattern: /^<div class="video"><iframe src="https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\/([A-Za-z0-9_-]{11})"[^>]*title="([^"]*)"[^>]*><\/iframe><\/div>$/m,
+        fromBlock(match) {
+          return {
+            url: `https://www.youtube.com/watch?v=${match[1]}`,
+            title: match[2] || 'Vídeo no YouTube',
+          };
+        },
+        toBlock(data) {
+          const id = extrairYoutubeId(data.url);
+          if (!id) return '';
+          const title = escHtml(data.title || 'Vídeo no YouTube');
+          return `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+        },
+        toPreview(data) {
+          const id = extrairYoutubeId(data.url);
+          if (!id) {
+            return '<p class="previa-aviso">Cole um link válido do YouTube (ex.: https://youtu.be/codigo).</p>';
+          }
+          const title = escHtml(data.title || 'Vídeo no YouTube');
+          return `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${title}" loading="lazy" allowfullscreen></iframe></div>`;
+        },
+      });
+    })();
   </script>
 </body>
 </html>
