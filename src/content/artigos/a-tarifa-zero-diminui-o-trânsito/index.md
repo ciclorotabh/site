@@ -20,7 +20,7 @@ Por outro lado, o mesmo estudo aponta que quem continuou a usar o carro passou e
 
 Mas talvez o mais importante seja verificar a evolução do uso do automóvel alguns anos após a implementação da tarifa zero, e outro [estudo](https://link.springer.com/article/10.1186/s12544-025-00733-w#Fig2) com dados de Tallinn fornece essa perspectiva:
 
-![Divisão modal em Tallinn de 2000 a 2023. Fonte: estudo Assessing public transport accessibility using GPS data, com dados da administração de transportes de Tallinn.](gráfico-1.jpg)
+![](gráfico-1.jpg)
 
 A base de dados e o tipo de viagem não são idênticos ao apresentado pelo estudo do Instituto Pólis e por isso notam-se algumas diferenças nos percentuais (este estudo analisa somente deslocamentos casa-trabalho, enquanto o outro é mais abrangente). 
 
@@ -34,7 +34,7 @@ Assim, uma hipótese é que se o transporte público é percebido como um servi�
 
 O próximo indicador parece confirmar a relevância da renda nas escolhas do tipo de transporte em Tallinn.
 
-![](gráfico-2.jpg "Tallin: PIB real per capita e participação do automóvel, 2000-2023")
+![](gráfico-2.jpg)
 
 A evolução do PIB *per capita* em Tallinn foi quase sempre acompanhada pelo crescimento da participação do uso do automóvel. Inclusive, após a crise econômica de 2008, a utilização do carro encolheu logo em seguida à queda da renda.
 
@@ -42,7 +42,7 @@ Outro [dado](https://urban-mobility-observatory.transport.ec.europa.eu/building-
 
 No Brasil, [Estudo da ANTP](https://files.antp.org.br/2026/10/17/simob-2025.pdf) estipulou que os custos pessoais por viagem de transporte individual (carros e motos) variam entre R$ 15,56 e R$ 23,54 (o que inclui combustível, depreciação, impostos, seguro e outros custos operacionais), enquanto os com transporte coletivo variam entre R$ 3,48 e R$ 10,84. Ou seja, o transporte individual tende a custar de 2x a 6x mais do que o transporte público, indicando que a escolha por andar de carro pode ter pouca relação com o preço menos elevado do transporte coletivo.
 
-![](grafico-3.jpg "Custos pessoais da mobilidade por viagem por porte do município e modo de transporte, 2025")
+![](grafico-3.jpg)
 
 Por sua vez, [estudo do IPEA](https://repositorio.ipea.gov.br/entities/publication/8d1596f2-0ae0-4c49-add7-36b5ca94a253) acompanhou o comportamento de pessoas idosas antes e depois de se tornarem elegíveis ao direito da gratuidade no transporte público e constatou que o crescimento do uso do ônibus não substituiu o uso de automóveis particulares, mas sim deslocamentos que antes eram feitos a pé (com queda de 8,2% nas viagens caminhando). 
 
@@ -53,6 +53,5 @@ Por fim, [muitas evidências](https://www.theguardian.com/environment/2022/apr/1
 Já a “cenoura” visa tornar o transporte coletivo e a mobilidade ativa mais atraentes. Para isso, é recomendado expandir a rede cicloviária e requalificar as calçadas para que pedestres, idosos e pessoas com deficiências possam usá-las com mais segurança. No caso do transporte público é importante a criação de faixas exclusivas de ônibus, boas infraestruturas nas paradas e no acesso a elas, bem como estudos de viabilidade de modos como BRT e VLT.
 
 Afinal, se o transporte coletivo, as calçadas e as ciclovias forem mais rápidos, seguros, previsíveis e confortáveis, eles deixarão de ser percebidos como "bens inferiores" e poderão ser desejados pela maioria — inclusive pelos que possuem renda mais elevada.
-
 
 **Artigo publicado originalmente no Caos Planejado em 05/11/2026**
