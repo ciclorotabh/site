@@ -53,7 +53,7 @@ const pct = (v: number) => ((v / escala) * 100).toFixed(1);
         <p class="card-number tabular" data-campo="numero">{cartao.numero}</p>
         <p class="card-title" data-campo="titulo">{cartao.titulo}</p>
         <p class="card-sub" data-campo="sub">{cartao.sub}</p>
-        <a href="/ciclodados/">Ver no mapa</a>
+        <a href={`/ciclodados/?local=${encodeURIComponent(ultima!.local)}`} data-campo="mapa">Ver no mapa</a>
       </aside>
     )}
   </section>
@@ -166,6 +166,7 @@ const pct = (v: number) => ((v / escala) * 100).toFixed(1);
           const el = cartao.querySelector(`[data-campo="${campo}"]`);
           if (el) el.textContent = t[campo];
         }
+        cartao.querySelector<HTMLAnchorElement>('[data-campo="mapa"]')?.setAttribute('href', `/ciclodados/?local=${encodeURIComponent(u.local)}`);
       }
       const dias = document.getElementById('hero-dias');
       const locais = document.getElementById('hero-locais');

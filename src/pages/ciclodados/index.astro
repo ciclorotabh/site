@@ -126,7 +126,9 @@ for (const a of await artigos())
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(mapa);
   const camada = L.layerGroup().addTo(mapa);
-  let selecionado: string | null = null;
+  // /ciclodados/?local=<id> abre no local (link "Ver no mapa" da última contagem, na home). Id que não existe ou
+  // ausente: abre no local da maior contagem de 24 h, como antes.
+  let selecionado: string | null = new URLSearchParams(location.search).get('local');
   const marcadores = new Map<string, L.CircleMarker>();
   const COR = { normal: '#008C99', escolhido: '#C47F00' };
   /** Só recolore: redesenhar o mapa a cada toque apagava o balão no celular (relato do Cristiano, 24/11). */
