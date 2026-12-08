@@ -6,6 +6,8 @@ import { artigos, noticias, ultimasConquistas } from '../lib/conteudo';
 import { dataCurta, minutosLeitura, numeroBR } from '../lib/site';
 import { carregarContagens } from '../lib/dados';
 import { ultimaContagem, textoCartao } from '../lib/ultimaContagem';
+import { lerDestaque, linhasDestaque, fmtPct, fmtValor, METODO, UNIDADE } from '../lib/destaque';
+import destaqueBruto from '../data/destaque-inicio.json';
 const { dados } = await carregarContagens();
 
 const listaArtigos = (await artigos()).slice(0, 7);
@@ -18,20 +20,11 @@ const cartao = ultima ? textoCartao(ultima, dados.janelas) : null;
 const ano0 = new Date(dados.primeiraData + 'T12:00:00Z');
 const meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
-// Teaser do CicloDados: locais da Augusto de Lima com média por hora em dois anos
-const pares = dados.locais
-  .map((l) => {
-    const anos = Object.keys(l.mediaHoraPorAno).sort();
-    if (anos.length < 2) return null;
-    const a = anos[0];
-    const b = anos.includes('2024') && a !== '2024' ? '2024' : anos[anos.length - 1];
-    const va = l.mediaHoraPorAno[a as keyof typeof l.mediaHoraPorAno] as number;
-    const vb = l.mediaHoraPorAno[b as keyof typeof l.mediaHoraPorAno] as number;
-    return { nome: l.nome, a, b, va, vb, delta: vb - va };
-  })
-  .filter((x): x is NonNullable<typeof x> => !!x && x.nome.toLowerCase().includes('augusto de lima') && x.a === '2023')
-  .sort((x, y) => y.delta - x.delta)
-  .slice(0, 3);
+// Chamada do CicloDados: editada no painel (Páginas > Chamada da página inicial). Regras em lib/destaque.ts.
+const destaque = lerDestaque(destaqueBruto);
+if (!destaque) console.warn('[destaque] src/data/destaque-inicio.json incompleto: a chamada não aparece');
+const { linhas: pares, avisos: avisosDestaque } = destaque?.mostrar ? linhasDestaque(destaque, dados) : { linhas: [], avisos: [] };
+for (const a of avisosDestaque) console.warn(`[destaque] ${a}`);
 const escala = Math.max(...pares.map((p) => Math.max(p.va, p.vb)), 1) * 1.1;
 const pct = (v: number) => ((v / escala) * 100).toFixed(1);
 ---
@@ -98,22 +91,22 @@ const pct = (v: number) => ((v / escala) * 100).toFixed(1);
     </ol>
   </section>
 
-  {pares.length > 0 && (
+  {destaque && pares.length > 0 && (
     <section class="band">
       <div class="wrap block split center">
         <div class="split-side">
           <p class="eyebrow">CicloDados</p>
-          <h2>Na Augusto de Lima, o número de ciclistas dobrou em um ano</h2>
-          <p class="muted">Média das contagens de 1 hora, das 18h às 19h, em cada ano. A planilha é aberta: qualquer pessoa pode conferir.</p>
+          <h2>{destaque.titulo}</h2>
+          <p class="muted">{METODO[destaque.janela]}{destaque.texto && ` ${destaque.texto}`}</p>
           <a class="btn btn-accent" href="/ciclodados/">Abrir o mapa</a>
         </div>
         <div class="teaser">
-          <div class="legend"><span><i style="background:var(--y2023)"></i>2023</span><span><i style="background:var(--y2024)"></i>{pares[0].b}</span><span>ciclistas por hora</span></div>
+          <div class="legend"><span><i style="background:var(--y2023)"></i>{destaque.anoA}</span><span><i style="background:var(--y2024)"></i>{destaque.anoB}</span><span>{UNIDADE[destaque.janela]}</span></div>
           {pares.map((p) => (
             <div class="row">
-              <div class="row-head"><span class="row-name">{p.nome}</span><span class="muted tabular">{numeroBR(p.va, 1)} para {numeroBR(p.vb, 1)} (+{Math.round((p.vb / p.va - 1) * 100)}%)</span></div>
-              <div class="track" role="img" aria-label={`${p.nome}: ${numeroBR(p.va, 1)} em ${p.a} e ${numeroBR(p.vb, 1)} em ${p.b} ciclistas por hora`}>
-                <div class="seg" style={`left:${pct(p.va)}%;width:${pct(p.vb - p.va)}%`}></div>
+              <div class="row-head"><span class="row-name">{p.nome}</span><span class="muted tabular">{fmtValor(p.va, destaque.janela)} para {fmtValor(p.vb, destaque.janela)}{p.pct !== null && ` (${fmtPct(p.pct)})`}</span></div>
+              <div class="track" role="img" aria-label={`${p.nome}: ${fmtValor(p.va, destaque.janela)} em ${destaque.anoA} e ${fmtValor(p.vb, destaque.janela)} em ${destaque.anoB}, ${UNIDADE[destaque.janela]}`}>
+                <div class="seg" style={`left:${pct(Math.min(p.va, p.vb))}%;width:${pct(Math.abs(p.vb - p.va))}%`}></div>
                 <div class="dot y1" style={`left:${pct(p.va)}%`}></div>
                 <div class="dot y2" style={`left:${pct(p.vb)}%`}></div>
               </div>

@@ -151,3 +151,27 @@ collections:
           - { label: Resumo, name: description, widget: string }
           - { label: Atualizada em, name: updated, widget: datetime, date_format: DD/MM/YYYY, time_format: false, format: YYYY-MM-DD, picker_utc: true }
           - { label: Texto, name: body, widget: markdown, editor_components: [figura, par-imagens, youtube] }
+      - label: Chamada da página inicial (CicloDados)
+        name: destaque-inicio
+        file: src/data/destaque-inicio.json
+        description: 'O bloco "CicloDados" da página inicial, com bolinhas comparando dois anos. Os números saem da planilha; aqui você escolhe o que comparar e escreve a frase.'
+        fields:
+          - { label: Mostrar na página inicial, name: mostrar, widget: boolean, default: true }
+          - { label: Título (a frase da chamada), name: titulo, widget: string, hint: 'Confira se a frase combina com os números antes de publicar. Ex.: "dobrou" pede perto de +100%.' }
+          - { label: Texto embaixo do título, name: texto, widget: text, required: false, hint: 'A frase sobre a janela (ex.: "Média das contagens de 1 hora, das 18h às 19h") entra sozinha antes deste texto.' }
+          - label: Janela de contagem
+            name: janela
+            widget: select
+            default: '1'
+            options:
+              - { label: '1 hora (18h às 19h)', value: '1' }
+              - { label: '12 horas (7h às 19h)', value: '12' }
+              - { label: '24 horas', value: '24' }
+          - { label: Ano de comparação (bolinha laranja), name: anoA, widget: string, pattern: ['^\d{4}$', 'Use o ano com 4 dígitos, ex.: 2023'] }
+          - { label: Ano mais recente (bolinha azul), name: anoB, widget: string, pattern: ['^\d{4}$', 'Use o ano com 4 dígitos, ex.: 2024'] }
+          - label: Locais
+            name: locais
+            widget: list
+            min: 1
+            max: 5
+            hint: 'Nome como está na planilha. Um pedaço do nome pega todos os locais que o contêm ("Augusto de Lima" pega os três). Local sem contagem nos dois anos não aparece. No máximo 5 linhas.'
