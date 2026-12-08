@@ -5,16 +5,16 @@ import StatusPill from '../components/StatusPill.astro';
 import { artigos, noticias, ultimasConquistas } from '../lib/conteudo';
 import { dataCurta, minutosLeitura, numeroBR } from '../lib/site';
 import { carregarContagens } from '../lib/dados';
+import { ultimaContagem, textoCartao } from '../lib/ultimaContagem';
 const { dados } = await carregarContagens();
 
 const listaArtigos = (await artigos()).slice(0, 7);
 const listaNoticias = (await noticias()).slice(0, 3);
 const lutas = await ultimasConquistas(3);
 
-// Destaque: a maior contagem de 24 horas
-const maior = dados.locais
-  .filter((l) => l.max24h)
-  .sort((a, b) => (b.max24h?.ciclistas ?? 0) - (a.max24h?.ciclistas ?? 0))[0];
+// Destaque: a última contagem (regra em lib/ultimaContagem.ts). O script no fim da página troca pelos dados ao vivo.
+const ultima = ultimaContagem(dados);
+const cartao = ultima ? textoCartao(ultima, dados.janelas) : null;
 const ano0 = new Date(dados.primeiraData + 'T12:00:00Z');
 const meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
@@ -45,14 +45,14 @@ const pct = (v: number) => ((v / escala) * 100).toFixed(1);
         <a class="btn btn-accent" href="/ciclodados/">Ver os dados</a>
         <a class="btn btn-outline" href="/conquistas/">Ver as lutas</a>
       </div>
-      <p class="muted tabular">{numeroBR(dados.totalDias)} contagens · {dados.locais.length} locais · desde {meses[ano0.getUTCMonth()]} de {ano0.getUTCFullYear()}</p>
+      <p class="muted tabular"><span id="hero-dias">{numeroBR(dados.totalDias)}</span> contagens · <span id="hero-locais">{dados.locais.length}</span> locais · desde {meses[ano0.getUTCMonth()]} de {ano0.getUTCFullYear()}</p>
     </div>
-    {maior && (
-      <aside class="hero-card">
-        <p class="card-eyebrow">Maior contagem registrada</p>
-        <p class="card-number tabular">{numeroBR(maior.max24h!.ciclistas)}</p>
-        <p class="card-title">ciclistas em 24 horas</p>
-        <p class="card-sub">{maior.nome}, {dataCurta(new Date(maior.max24h!.data + 'T12:00:00Z'))}.</p>
+    {cartao && (
+      <aside class="hero-card" id="ultima">
+        <p class="card-eyebrow">Última contagem</p>
+        <p class="card-number tabular" data-campo="numero">{cartao.numero}</p>
+        <p class="card-title" data-campo="titulo">{cartao.titulo}</p>
+        <p class="card-sub" data-campo="sub">{cartao.sub}</p>
         <a href="/ciclodados/">Ver no mapa</a>
       </aside>
     )}
@@ -145,6 +145,37 @@ const pct = (v: number) => ((v / escala) * 100).toFixed(1);
 
   <Newsletter />
 </Base>
+
+<script>
+  // O HTML sai com a planilha do momento do deploy. Aqui o cartão e a linha de contagens seguem a planilha ao vivo
+  // (mesma /api/contagens do CicloDados, com cache de 5 min na borda). Se falhar, fica o que veio do deploy.
+  import type { Dados } from '../../functions/_lib/contagens';
+  import { ultimaContagem, textoCartao } from '../lib/ultimaContagem';
+
+  (async () => {
+    try {
+      const r = await fetch('/api/contagens');
+      if (!r.ok) return;
+      const j = (await r.json()) as { fonte: 'planilha' | 'reserva'; dados: Dados };
+      if (j.fonte !== 'planilha' || !Array.isArray(j.dados?.contagens)) return;
+      const u = ultimaContagem(j.dados);
+      const cartao = document.getElementById('ultima');
+      if (u && cartao) {
+        const t = textoCartao(u, j.dados.janelas);
+        for (const campo of ['numero', 'titulo', 'sub'] as const) {
+          const el = cartao.querySelector(`[data-campo="${campo}"]`);
+          if (el) el.textContent = t[campo];
+        }
+      }
+      const dias = document.getElementById('hero-dias');
+      const locais = document.getElementById('hero-locais');
+      if (dias && typeof j.dados.totalDias === 'number') dias.textContent = j.dados.totalDias.toLocaleString('pt-BR');
+      if (locais) locais.textContent = String(j.dados.locais.length);
+    } catch {
+      // Sem rede ou planilha fora: o cartão do deploy continua valendo.
+    }
+  })();
+</script>
 
 <style>
   .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: stretch; padding-block: 64px 56px; }
