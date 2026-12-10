@@ -7,9 +7,7 @@ author: Cristiano Scarpelli
 ---
 Em 27 de abril de 2023, pouco antes de começarem as obras de implementação de uma ciclovia de apenas 2 km na avenida Augusto de Lima, decidi verificar o impacto da ciclovia no número de viagens de bicicleta.
 
-A literatura sobre o tema estima que uma ciclovia pode fazer aumentar o uso da bicicleta de 3 a 5 vezes depois de implementada e com este trabalho, é possível verificar se isso ocorreu na ciclovia da Augusto de Lima
-
-Entre 2023 e 2026, realizei 52 aferições de passagem de bicicletas dentro e fora da ciclovia, em dois diferentes quarteirões, contagens de 1h a 24h, em dias úteis, não chuvosos, de segunda a quinta, de forma presencial, em vídeo e a partir de 2026 contabilizando também patinetes e autopropelidos (os quais até então tinham participação efêmera) e utilizando inteligência artificial.
+Entre 2023 e 2026, realizei 52 aferições de passagem de bicicletas dentro e fora da ciclovia, em dois diferentes quarteirões, contagens de 1h a 24h, em dias úteis letivos, não chuvosos, de segunda a quinta, de forma presencial, em vídeo e a partir de 2026 contabilizando também patinetes e autopropelidos (os quais até então tinham participação efêmera) e utilizando inteligência artificial.
 
 **Resultados das contagens de 1h**
 
