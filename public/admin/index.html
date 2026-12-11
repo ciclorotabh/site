@@ -94,9 +94,13 @@
         return m ? m[1] : '';
       }
 
-      // 1) Imagem com legenda visível, alinhamento e tamanho (substitui o bloco padrão em inglês)
+      // 1) Imagem com legenda visível, alinhamento e tamanho.
+      // O id 'image' substitui o bloco padrão do Decap na mesma posição do registro. O Decap lê o texto
+      // testando os blocos em ordem, e o padrão vem primeiro: com outro id, toda imagem já salva abria
+      // no bloco antigo, em inglês. O editor_components do config.yml só filtra o menu "+", não a leitura.
+      // Padrões sem a flag "m": o Decap proíbe (com "m", o "$" casa no fim de qualquer linha).
       CMS.registerEditorComponent({
-        id: 'figura',
+        id: 'image',
         label: 'Imagem',
         fields: [
           { name: 'image', label: 'Imagem', widget: 'image' },
@@ -136,7 +140,7 @@
             required: false,
           },
         ],
-        pattern: /^!\[((?:\\.|[^\]\\\n])*)\]\(([^)\s]+)(?:\s+"((?:\\.|[^"\\\n])*)")?\)$/m,
+        pattern: /^!\[((?:\\.|[^\]\\\n])*)\]\(([^)\s]+)(?:\s+"((?:\\.|[^"\\\n])*)")?\)$/,
         fromBlock(match) {
           const parsed = parseTitulo(match[3]);
           return {
@@ -179,7 +183,7 @@
           { name: 'caption2', label: 'Legenda da direita', widget: 'string', required: false },
           { name: 'alt2', label: 'Descrição para acessibilidade (direita)', widget: 'string', required: false },
         ],
-        pattern: /^!\[((?:\\.|[^\]\\\n])*)\]\(([^)\s]+)(?:\s+"((?:\\.|[^"\\\n])*)")?\)\s+!\[((?:\\.|[^\]\\\n])*)\]\(([^)\s]+)(?:\s+"((?:\\.|[^"\\\n])*)")?\)$/m,
+        pattern: /^!\[((?:\\.|[^\]\\\n])*)\]\(([^)\s]+)(?:\s+"((?:\\.|[^"\\\n])*)")?\)\s+!\[((?:\\.|[^\]\\\n])*)\]\(([^)\s]+)(?:\s+"((?:\\.|[^"\\\n])*)")?\)$/,
         fromBlock(match) {
           return {
             alt1: (match[1] || '').replace(/\\\]/g, ']'),
@@ -225,7 +229,7 @@
             required: false,
           },
         ],
-        pattern: /^<div class="video"><iframe src="https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\/([A-Za-z0-9_-]{11})"[^>]*title="([^"]*)"[^>]*><\/iframe><\/div>$/m,
+        pattern: /^<div class="video"><iframe src="https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\/([A-Za-z0-9_-]{11})"[^>]*title="([^"]*)"[^>]*><\/iframe><\/div>$/,
         fromBlock(match) {
           return {
             url: `https://www.youtube.com/watch?v=${match[1]}`,

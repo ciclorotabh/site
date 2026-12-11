@@ -47,7 +47,7 @@ collections:
       - { label: Imagem de capa, name: cover, widget: image, required: false }
       - { label: Descrição da imagem (para quem não enxerga), name: coverAlt, widget: string, required: false }
       - { label: Link da publicação original (YouTube, Instagram, Strava), name: externalUrl, widget: string, required: false }
-      - { label: Texto, name: body, widget: markdown, editor_components: [figura, par-imagens, youtube] }
+      - { label: Texto, name: body, widget: markdown, editor_components: [image, par-imagens, youtube] }
 
   - name: artigos
     label: Artigos
@@ -71,7 +71,7 @@ collections:
       - { label: Descrição da imagem de capa, name: coverAlt, widget: string, required: false }
       - { label: Etiquetas, name: tags, widget: list, required: false }
       - { label: 'Locais do CicloDados ligados ao artigo (nome igual ao da planilha)', name: locais, widget: list, required: false }
-      - { label: Texto, name: body, widget: markdown, editor_components: [figura, par-imagens, youtube] }
+      - { label: Texto, name: body, widget: markdown, editor_components: [image, par-imagens, youtube] }
 
   - name: conquistas
     label: Conquistas e lutas
@@ -138,7 +138,7 @@ collections:
       - { label: Encerra em, name: closesAt, widget: datetime, date_format: DD/MM/YYYY, time_format: false, format: YYYY-MM-DD, picker_utc: true, required: false }
       - { label: Imagem, name: cover, widget: image, required: false }
       - { label: Descrição da imagem, name: coverAlt, widget: string, required: false }
-      - { label: Texto da campanha, name: body, widget: markdown, editor_components: [figura, par-imagens, youtube] }
+      - { label: Texto da campanha, name: body, widget: markdown, editor_components: [image, par-imagens, youtube] }
 
   - name: paginas
     label: Páginas
@@ -150,7 +150,7 @@ collections:
           - { label: Título, name: title, widget: string }
           - { label: Resumo, name: description, widget: string }
           - { label: Atualizada em, name: updated, widget: datetime, date_format: DD/MM/YYYY, time_format: false, format: YYYY-MM-DD, picker_utc: true }
-          - { label: Texto, name: body, widget: markdown, editor_components: [figura, par-imagens, youtube] }
+          - { label: Texto, name: body, widget: markdown, editor_components: [image, par-imagens, youtube] }
       - label: Chamada da página inicial (CicloDados)
         name: destaque-inicio
         file: src/data/destaque-inicio.json
