@@ -32,7 +32,7 @@ Ou seja, quando consideramos o horário de pico de uso da ciclovia, constatamos 
 
 **Resultados das contagens de 12h**
 
-Para fins de verificar o impacto de uma ciclovia, considero a aferição de 12h mais completa do que a de 1h e melhor do que a de 24h, pois esta última pode sofrer vieses por conta de grupos de pedal noturno que podem passar depois das 20h. O gráfico abaixo mostra esses registros realizados em 2023, 2024 e 2026.
+Para fins de verificar o impacto de uma ciclovia, considero a aferição de 12h mais completa que a de 1h e melhor que a de 24h, pois esta última pode sofrer vieses por conta de grupos de pedal noturno que podem passar depois das 20h. O gráfico abaixo mostra esses registros realizados em 2023, 2024 e 2026.
 
 ![](gemini_generated_image_ubsrzxubsrzxubsr.jpeg "Fonte: Cristiano Scarpelli")
 
@@ -40,7 +40,7 @@ O fluxo acumulado nas 12 horas diurnas saltou de uma média de 64,0 para 177,0 u
 
 Ou seja, no que se refere aos dados de 12h podemos constatar que o número de usuários da ciclovia quase quadruplicou, 03 anos após sua implementação.
 
-Por fim, interessante observar que esse aumento também resultou em uma mudança nas faixas horárias de utilização da ciclovia, indicando que ela passou a ser mais utilizada para a utilidade de deslocamento.
+Por fim, interessante observar que esse aumento também resultou em uma mudança nas faixas horárias de utilização da ciclovia, indicando que ela passou a ser mais utilizada para deslocamento.
 
 ![](gemini_generated_image_nyzb0tnyzb0tnyzb-2-.jpeg "Fonte: Cristiano Scarpelli")
 
