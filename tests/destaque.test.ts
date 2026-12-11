@@ -19,10 +19,15 @@ const D = dados(
 );
 
 describe('lerDestaque', () => {
-  it('o arquivo do repositório é válido e reproduz a chamada antiga', () => {
+  // O arquivo é editado pelo Cristiano no painel: o teste confere a forma, não o texto.
+  it('o arquivo do repositório é válido', () => {
     const d = lerDestaque(padrao)!;
-    expect(d).toMatchObject({ mostrar: true, janela: '1', anoA: '2023', anoB: '2024' });
-    expect(d.titulo).toBe('Na Augusto de Lima, o número de ciclistas dobrou em um ano');
+    expect(d).not.toBeNull();
+    expect(d.titulo.trim()).not.toBe('');
+    expect(['1', '12', '24']).toContain(d.janela);
+    expect(d.anoA).toMatch(/^\d{4}$/);
+    expect(d.anoB).toMatch(/^\d{4}$/);
+    expect(d.locais.length).toBeGreaterThan(0);
   });
   it('sem título, sem ano de 4 dígitos ou sem local: null (a chamada some)', () => {
     expect(lerDestaque({ ...padrao, titulo: '  ' })).toBeNull();
