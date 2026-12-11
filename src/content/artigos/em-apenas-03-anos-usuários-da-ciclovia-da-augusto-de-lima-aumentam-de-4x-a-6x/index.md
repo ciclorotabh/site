@@ -1,5 +1,5 @@
 ---
-title: Em apenas 03 anos, usuários da ciclovia da Augusto de Lima aumentam de 4x a 6x.
+title: Usuários da ciclovia da Augusto de Lima aumentam de 4 a 6 vezes
 date: 2026-12-14
 description: Dados da contagem de usuários da ciclovia nos últimos 03 anos
   apontam crescimento considerável no uso da infraestrutura cicloviária
@@ -53,6 +53,6 @@ Percebam que em 2023, o fluxo era baixo e praticamente plano ao longo de todo o 
 \
 Os dados consolidados de monitoramento na Avenida Augusto de Lima demonstram de forma inequívoca o acerto e a eficácia da implementação da infraestrutura cicloviária. \
 \
-O crescimento expressivo — que **quintuplicou** no horário de pico e **quadruplicou** no acumulado de 12 horas —, aliado à consolidação dos picos pendulares matinal e vespertino, comprova que a ciclovia deixou de ser apenas uma via de lazer eventual para se consolidar como um canal essencial de deslocamento utilitário casa-trabalho/estudo. 
+O crescimento expressivo — que **quintuplicou** no horário de pico e **quadruplicou** no acumulado de 12 horas —, aliado à consolidação dos picos pendulares matinal e vespertino, indica que a ciclovia deixou de ser apenas uma via de lazer eventual para se consolidar como um canal essencial de deslocamento utilitário casa-trabalho/estudo. 
 
 Os resultados reforçam que investir em malhas cicloviárias protegidas e conectadas é um vetor fundamental para induzir a mobilidade ativa e transformar a dinâmica de transporte nas cidades.
