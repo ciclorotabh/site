@@ -5,6 +5,9 @@ description: Dados da contagem de usuários da ciclovia nos últimos 03 anos
   apontam crescimento considerável no uso da infraestrutura cicloviária
 author: Cristiano Scarpelli
 cover: image.png
+coverAlt: Foto Cristiano Scarpelli
+locais:
+  - Ciclovia Augusto de Lima
 ---
 Em 27 de abril de 2023, pouco antes de começarem as obras de implementação de uma ciclovia de apenas 2 km na avenida Augusto de Lima, decidi verificar o impacto da ciclovia no número de viagens de bicicleta.
 
