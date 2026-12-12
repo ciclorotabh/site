@@ -53,6 +53,6 @@ Percebam que em 2023, o fluxo era baixo e praticamente plano ao longo de todo o 
 \
 Os dados consolidados de monitoramento na Avenida Augusto de Lima demonstram de forma inequívoca o acerto e a eficácia da implementação da infraestrutura cicloviária. \
 \
-O crescimento expressivo — que **quintuplicou** no horário de pico e **quadruplicou** no acumulado de 12 horas —, aliado à consolidação dos picos pendulares matinal e vespertino, indica que a ciclovia deixou de ser apenas uma via de lazer eventual para se consolidar como um canal essencial de deslocamento utilitário casa-trabalho/estudo. 
+O crescimento expressivo — que **quintuplicou** no horário de pico e **quadruplicou** no acumulado de 12 horas —, aliado à consolidação dos picos pendulares matinal e vespertino, indica que esse trecho da Augusto de Lima deixou de ser um local de passagem esporádica para se consolidar como um canal essencial de deslocamento utilitário casa-trabalho/estudo. 
 
 Os resultados reforçam que investir em malhas cicloviárias protegidas e conectadas é um vetor fundamental para induzir a mobilidade ativa e transformar a dinâmica de transporte nas cidades.
