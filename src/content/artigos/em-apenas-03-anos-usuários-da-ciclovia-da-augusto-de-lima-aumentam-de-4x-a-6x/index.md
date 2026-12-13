@@ -35,7 +35,7 @@ Ou seja, quando consideramos o horário de pico de uso da ciclovia, constatamos 
 
 **Resultados das contagens de 12h**
 
-Para fins de verificar o impacto de uma ciclovia, considero a aferição de 12h mais completa que a de 1h e melhor que a de 24h, pois esta última pode sofrer vieses por conta de grupos de pedal noturno que podem passar depois das 20h. O gráfico abaixo mostra esses registros realizados em 2023, 2024 e 2026.
+Para fins de verificar o impacto de uma ciclovia, considero a aferição de 12h mais completa que a de 1h e em muitos casos melhor que a de 24h, pois esta última pode sofrer vieses por conta de grupos de pedal noturno que podem passar depois das 20h. O gráfico abaixo mostra esses registros realizados em 2023, 2024 e 2026.
 
 ![](gemini_generated_image_ubsrzxubsrzxubsr.jpeg "Fonte: Cristiano Scarpelli")
 
