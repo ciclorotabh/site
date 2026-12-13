@@ -1,6 +1,6 @@
 ---
 title: Usuários da ciclovia da Augusto de Lima aumentam de 4 a 6 vezes
-date: 2026-12-14
+date: 2026-12-13
 description: Dados da contagem de usuários da ciclovia nos últimos 03 anos
   apontam crescimento considerável no uso da infraestrutura cicloviária
 author: Cristiano Scarpelli
