@@ -11,7 +11,7 @@ locais:
 ---
 Em 27 de abril de 2023, pouco antes de começarem as obras de implementação de uma ciclovia de apenas 2 km na avenida Augusto de Lima, decidi verificar o impacto da ciclovia no número de viagens de bicicleta.
 
-Entre 2023 e 2026, realizei 52 aferições de passagem de bicicletas dentro e fora da ciclovia, em dois diferentes quarteirões, contagens de 1h a 24h, em dias úteis letivos, não chuvosos, de segunda a quinta, de forma presencial, em vídeo e a partir de 2026 contabilizando também patinetes e autopropelidos (os quais até então tinham participação efêmera) e utilizando inteligência artificial.
+Entre 2023 e 2026, realizamos 52 aferições de passagem de bicicletas dentro e fora da ciclovia, em dois diferentes quarteirões, contagens de 1h a 24h, em dias úteis letivos, não chuvosos, de segunda a quinta, de forma presencial ou por vídeo e a partir de 2026 contabilizando também patinetes e autopropelidos (os quais até então tinham participação efêmera) através do [Counter-bike ](https://counter.bike/)(programa de IA para contagem automatizada).
 
 **Resultados das contagens de 1h**
 
@@ -31,7 +31,7 @@ Já a bolinha verde se refere às viagens realizadas somente dentro da ciclovia 
 
 Depois, nos registros datados de 2026, o uso da ciclovia subiu novamente para 46 usuários no horário de pico (+42% sobre 2024 e + 475% sobre 2026), todos os crescimentos com significância estatística.
 
-Ou seja, quando consideramos o horário de pico de uso da ciclovia, constatamos que **o número de usuários aumentou de 5x a 6x**, três anos após a sua implementação.
+Ou seja, quando consideramos o horário de pico de uso da ciclovia, constatamos que **o número de usuários aumentou de 5 a 6 vezes**, três anos após a sua implementação.
 
 **Resultados das contagens de 12h**
 
