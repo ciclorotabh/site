@@ -15,7 +15,7 @@ Entre 2023 e 2026, realizamos 52 aferições de passagem de bicicletas dentro e 
 
 **Resultados das contagens de 1h**
 
-As aferições de 1h foram realizadas entre às 18h e 19h, o qual é usualmente o horário de pico. As contagens realizadas em frente ao números 1075 foram feitas presencialmente em sua maior parte e em frente ao número 1674 foram todas em vídeo. Neste último local, em 2023 e 2024, foram realizadas contagens tanto dos ciclistas que passavam dentro como os que passavam fora da ciclovia.
+As aferições de 1h foram realizadas entre às 18h e 19h, o qual é usualmente o horário de pico. As contagens realizadas em frente ao números 1075 não diferenciaram passagens dentro e fora da ciclovia (pontos azuis) e foram feitas no formato de vídeo e presenciais. Já em frente ao número 1674 foram todas feitas em vídeo com distinção dos ciclistas que passavam dentro (pontos verdes) e fora da ciclovia (pontos laranja)
 
 O gráfico abaixo sintetiza os principais resultados encontrados:
 
