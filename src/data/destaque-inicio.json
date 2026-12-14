@@ -1,13 +1,11 @@
 {
   "mostrar": true,
-  "titulo": "Na Augusto de Lima, o número quadruplicou em 3 anos",
+  "titulo": "Na Augusto de Lima, o número quase sextuplicou em 3 anos",
   "texto": "A planilha é aberta: qualquer pessoa pode conferir.",
-  "janela": "12",
+  "janela": "1",
   "anoA": "2023",
   "anoB": "2026",
   "locais": [
-    "Ciclovia Augusto de Lima",
-    "Av. Augusto de Lima 1674",
-    "Av. Augusto de Lima 1075"
+    "Ciclovia Augusto de Lima"
   ]
 }
