@@ -27,9 +27,7 @@ Percebe-se facilmente um aumento do número de viagens de bicicleta. As bolinhas
 
 Entre 2024 e 2025, a leve queda de 34,17 para 32,00 não tem significância estatística (p=0,60), indicando que o volume se estabilizou nesse novo patamar mais alto (mantendo ganho significativo de 83,6% sobre 2023).
 
-Já a bolinha verde se refere às viagens realizadas somente dentro da ciclovia e apresenta dois degraus claros de crescimento. Primeiro, saltou de uma média de 8,0 para 32,4 ciclistas/hora (+305%) entre 2023 e 2024 (p<0,05 em ambos os testes). 
-
-Depois, nos registros datados de 2026, o uso da ciclovia subiu novamente para 46 usuários no horário de pico (+42% sobre 2024 e + 475% sobre 2026), todos os crescimentos com significância estatística.
+Já a bolinha verde se refere às viagens realizadas somente dentro da ciclovia e apresenta dois degraus claros de crescimento. Primeiro, saltou de uma média de 8,0 para 32,4 ciclistas/hora (+305%) entre 2023 e 2024 e em 2026 o uso da ciclovia subiu novamente para 46 usuários no horário de pico (+42% sobre 2024 e + 475% sobre 2023), todos os crescimentos com significância estatística.
 
 Ou seja, quando consideramos o horário de pico de uso da ciclovia, constatamos que **o número de usuários aumentou de 5 a 6 vezes**, três anos após a sua implementação.
 
