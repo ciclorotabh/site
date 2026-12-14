@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Newsletter from '../components/Newsletter.astro';
 import StatusPill from '../components/StatusPill.astro';
@@ -11,6 +12,9 @@ import destaqueBruto from '../data/destaque-inicio.json';
 const { dados } = await carregarContagens();
 
 const listaArtigos = (await artigos()).slice(0, 7);
+// Só o artigo mais recente leva a foto (pedido do Cristiano, 13/12). Sem capa, ele fica na lista como os outros.
+const artigoCapa = listaArtigos[0]?.data.cover ? listaArtigos[0] : undefined;
+const restoArtigos = artigoCapa ? listaArtigos.slice(1) : listaArtigos;
 const listaNoticias = (await noticias()).slice(0, 3);
 const lutas = await ultimasConquistas(3);
 
@@ -80,15 +84,27 @@ const pct = (v: number) => ((v / escala) * 100).toFixed(1);
       <p class="muted">Análises com dado e fonte sobre ciclovias, trânsito e espaço público em BH.</p>
       <a href="/artigos/">Ver todos os artigos</a>
     </div>
-    <ol class="article-list">
-      {listaArtigos.map((a) => (
-        <li>
-          <span class="muted tabular when">{dataCurta(a.data.date)}</span>
-          <a href={`/artigo/${a.id}/`}>{a.data.title}</a>
-          <span class="muted read">{minutosLeitura(a.body)} min de leitura</span>
-        </li>
-      ))}
-    </ol>
+    <div class="article-col">
+      {artigoCapa?.data.cover && (
+        <a class="article-lead" href={`/artigo/${artigoCapa.id}/`}>
+          <Image src={artigoCapa.data.cover} alt={artigoCapa.data.coverAlt ?? ''} widths={[400, 720]} sizes="(max-width: 760px) 100vw, 360px" class="lead-img" />
+          <div class="lead-text">
+            <span class="muted tabular lead-meta">{dataCurta(artigoCapa.data.date)} · {minutosLeitura(artigoCapa.body)} min de leitura</span>
+            <h3>{artigoCapa.data.title}</h3>
+            {artigoCapa.data.description && <p class="muted">{artigoCapa.data.description}</p>}
+          </div>
+        </a>
+      )}
+      <ol class="article-list">
+        {restoArtigos.map((a) => (
+          <li>
+            <span class="muted tabular when">{dataCurta(a.data.date)}</span>
+            <a href={`/artigo/${a.id}/`}>{a.data.title}</a>
+            <span class="muted read">{minutosLeitura(a.body)} min de leitura</span>
+          </li>
+        ))}
+      </ol>
+    </div>
   </section>
 
   {destaque && pares.length > 0 && (
@@ -197,7 +213,15 @@ const pct = (v: number) => ((v / escala) * 100).toFixed(1);
   .split.center { align-items: center; }
   .split-side { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
   .split-side a { font-weight: 600; }
-  .article-list { flex: 999 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; }
+  .article-col { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .article-lead { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; text-decoration: none; color: var(--ink); background: var(--band); border-radius: 12px; padding: 20px; }
+  .article-lead:hover h3 { color: var(--accent); }
+  .lead-img { flex: 1 1 260px; width: 100%; max-width: 360px; height: auto; border-radius: 8px; }
+  .lead-text { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .lead-text h3 { font-size: clamp(24px, 3vw, 30px); line-height: 1.15; }
+  .lead-text p { font-size: 16px; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .lead-meta { font-size: 15px; }
+  .article-list { list-style: none; margin: 0; padding: 0; }
   .article-list li { border-top: 1px solid var(--line); padding: 18px 0; display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: baseline; }
   .article-list .when { flex: 0 0 110px; font-size: 16px; }
   .article-list a { flex: 1 1 360px; min-width: 0; color: var(--ink); text-decoration: none; font-size: 20px; font-weight: 600; line-height: 1.3; }
